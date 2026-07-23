@@ -1,0 +1,1580 @@
+<!DOCTYPE html>
+<html><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="87635bce-467e-46e0-9e02-4129ab828c13"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<style>/* cyrillic-ext */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("e0621274-a6e7-4dc2-83ad-4db33fcf0c2b") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("79be3c2f-8d35-46ab-8af3-e4bbbf95aab6") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("29f494d0-4f56-4e68-a4f6-074ea9d893ea") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("3888db18-f50b-415b-9549-e12537c04e46") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("0a112748-1975-4562-ac0b-73960ca011c0") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("bdc96565-af4a-4e75-9788-17d1acbc952d") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("e2fe9ce0-3713-4440-b392-f5e6c3f2f34b") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("a7a75453-d565-418b-9166-f337b2c6d179") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("76292800-6eeb-4171-becc-7e8969d65760") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("ee6c1a15-e52f-48e8-8c73-73cfb31e012d") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("ec2480ca-7634-48ff-a753-7905b0cf3bdb") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("8317015a-ccbe-4af4-b849-d16cd2e2c16c") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("97531bd2-225f-4ebf-904f-744dfe262238") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("d9e8fc5d-3140-419a-8dcb-0ad83af516b5") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("b9b87caa-70e1-49e8-81f7-5fccc4df8d79") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fa485e4d-592a-48fb-b1b1-de010eaa2e25") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("47b62b41-a8eb-4f85-ba95-5a2a3bfa58d1") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("2ae7c188-e327-4092-812c-39df2e571f7c") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("32b8c64a-5023-4b45-b7ec-bf1bb12d72cd") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("dd5c03d1-fa9d-487a-94eb-090f25ea045b") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("535dae6e-332e-4a0d-9e59-a5e2dfc06d8e") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("21ec4a87-6ee4-4c07-84ee-e9b754d28bc3") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("36d404a2-4691-474b-9ed4-260a5ef29d88") format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("48da75ce-9049-4e56-a66d-b5f1e7ac4532") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("14df8bc0-7a93-454e-8bad-b5f2ea9eed10") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("ce930553-07d6-45e9-b26b-cd2d7eb8b4c8") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("535dae6e-332e-4a0d-9e59-a5e2dfc06d8e") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("21ec4a87-6ee4-4c07-84ee-e9b754d28bc3") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("36d404a2-4691-474b-9ed4-260a5ef29d88") format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("48da75ce-9049-4e56-a66d-b5f1e7ac4532") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("14df8bc0-7a93-454e-8bad-b5f2ea9eed10") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("ce930553-07d6-45e9-b26b-cd2d7eb8b4c8") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("535dae6e-332e-4a0d-9e59-a5e2dfc06d8e") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("21ec4a87-6ee4-4c07-84ee-e9b754d28bc3") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("36d404a2-4691-474b-9ed4-260a5ef29d88") format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("48da75ce-9049-4e56-a66d-b5f1e7ac4532") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("14df8bc0-7a93-454e-8bad-b5f2ea9eed10") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("ce930553-07d6-45e9-b26b-cd2d7eb8b4c8") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+</style>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  ::-webkit-scrollbar { width: 9px; height: 9px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #2a2e35; border-radius: 6px; border: 2px solid transparent; background-clip: padding-box; }
+  ::-webkit-scrollbar-thumb:hover { background: #3a404a; background-clip: padding-box; }
+  @keyframes breathe { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.82); } }
+  @keyframes blink { 0%,49% { opacity: 1; } 50%,100% { opacity: 0.2; } }
+  @keyframes slideup { from { transform: translate(-50%, 130%); opacity: 0; } to { transform: translate(-50%, 0); opacity: 1; } }
+  @keyframes scan { 0% { transform: translateY(-100%); } 100% { transform: translateY(2400%); } }
+</style>
+</helmet>
+<div style="height:100vh;width:100%;display:grid;grid-template-columns:236px 1fr 384px;grid-template-rows:54px 1fr;background:#0c0d0f;color:#e6e8ea;font-family:'IBM Plex Mono',monospace;font-size:13px;overflow:hidden;">
+
+  <!-- ============ HEADER ============ -->
+  <header style="grid-column:1 / -1;display:flex;align-items:center;gap:10px;padding:0 14px;background:#101216;border-bottom:1px solid #20242b;z-index:5;overflow:hidden;">
+    <div style="display:flex;align-items:center;gap:10px;min-width:0;flex-shrink:0;">
+      <div style="width:26px;height:26px;border-radius:5px;border:1px solid {{ accent }};display:flex;align-items:center;justify-content:center;background:rgba(76,208,125,0.07);">
+        <div style="width:9px;height:9px;background:{{ accent }};border-radius:1px;transform:rotate(45deg);"></div>
+      </div>
+      <div style="line-height:1.05;">
+        <div style="font-weight:700;letter-spacing:0.12em;font-size:13px;">FLEETCTL</div>
+        <div style="font-size:8.5px;letter-spacing:0.16em;color:#5f656e;text-transform:uppercase;">agent control plane</div>
+      </div>
+    </div>
+
+    <div style="flex:1;min-width:140px;max-width:300px;display:flex;align-items:center;gap:8px;background:#0c0d0f;border:1px solid #24272d;border-radius:6px;padding:0 11px;height:32px;overflow:hidden;">
+      <span style="color:#5f656e;font-size:13px;flex-shrink:0;">⌕</span>
+      <input value="{{ query }}" sc-camel-on-change="{{ onSearch }}" placeholder="search agents…" style="flex:1;min-width:0;background:transparent;border:none;outline:none;color:#e6e8ea;font-family:inherit;font-size:12px;letter-spacing:0.02em;">
+    </div>
+
+    <div style="display:flex;align-items:center;gap:2px;background:#0c0d0f;border:1px solid #24272d;border-radius:7px;padding:3px;flex-shrink:0;">
+      <div sc-camel-on-click="{{ setFleetView }}" style="padding:6px 13px;font-size:11px;border-radius:5px;cursor:pointer;background:{{ fleetTabBg }};color:{{ fleetTabColor }};letter-spacing:0.04em;">FLEET</div>
+      <div sc-camel-on-click="{{ setMemoryView }}" style="padding:6px 13px;font-size:11px;border-radius:5px;cursor:pointer;background:{{ memTabBg }};color:{{ memTabColor }};letter-spacing:0.04em;">MEMORY BANK</div>
+    </div>
+
+    <div sc-camel-on-click="{{ openSpawn }}" style="display:flex;align-items:center;gap:7px;height:32px;padding:0 14px;background:{{ accent }};border-radius:6px;cursor:pointer;flex-shrink:0;" style-hover="filter:brightness(1.08)">
+      <span style="font-size:16px;color:#0c0d0f;font-weight:700;line-height:1;">+</span>
+      <span style="font-size:11px;color:#0c0d0f;font-weight:700;letter-spacing:0.06em;">NEW AGENT</span>
+    </div>
+
+    <div style="flex:1;"></div>
+
+    <div style="display:flex;align-items:center;gap:16px;font-size:11px;color:#9aa0a8;">
+      <div style="display:flex;align-items:center;gap:6px;">
+        <span style="width:7px;height:7px;border-radius:50%;background:{{ liveDot }};animation:{{ liveAnim }};box-shadow:0 0 7px {{ liveDot }};"></span>
+        <span style="letter-spacing:0.1em;color:{{ liveDot }};font-weight:600;">{{ liveText }}</span>
+      </div>
+      <div style="width:1px;height:18px;background:#24272d;"></div>
+      <div style="font-variant-numeric:tabular-nums;letter-spacing:0.04em;">{{ clock }}</div>
+      <div style="width:24px;height:24px;border-radius:5px;background:#1b1e23;border:1px solid #2a2e35;display:flex;align-items:center;justify-content:center;font-size:10px;color:#9aa0a8;flex-shrink:0;">OP</div>
+    </div>
+  </header>
+
+  <!-- ============ LEFT RAIL ============ -->
+  <aside style="grid-row:2;background:#0e0f12;border-right:1px solid #20242b;overflow-y:auto;display:flex;flex-direction:column;">
+    <div style="padding:16px 14px 6px;">
+      <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:13px;">
+        <span style="font-size:9.5px;letter-spacing:0.16em;color:#5f656e;font-weight:600;">FLEET STATUS</span>
+        <span style="font-size:11px;color:#9aa0a8;font-variant-numeric:tabular-nums;">{{ counts.total }} total</span>
+      </div>
+
+      <!-- health bar -->
+      <div style="display:flex;height:6px;border-radius:3px;overflow:hidden;gap:1.5px;margin-bottom:14px;background:#16181c;">
+        <sc-for list="{{ healthSegs }}" as="seg" hint-placeholder-count="5">
+          <div style="height:100%;width:{{ seg.w }};background:{{ seg.c }};"></div>
+        </sc-for>
+      </div>
+
+      <!-- all row -->
+      <div sc-camel-on-click="{{ resetStatus }}" style="display:flex;align-items:center;gap:9px;padding:7px 8px;border-radius:5px;cursor:pointer;background:{{ allRowBg }};" style-hover="background:rgba(255,255,255,0.04)">
+        <span style="width:7px;height:7px;border-radius:2px;border:1px solid #5f656e;"></span>
+        <span style="flex:1;font-size:12px;color:#cfd3d8;">All agents</span>
+        <span style="font-size:11px;color:#9aa0a8;font-variant-numeric:tabular-nums;">{{ counts.total }}</span>
+      </div>
+
+      <sc-for list="{{ statusFilters }}" as="sf" hint-placeholder-count="5">
+        <div sc-camel-on-click="{{ sf.onClick }}" style="display:flex;align-items:center;gap:9px;padding:7px 8px;border-radius:5px;cursor:pointer;background:{{ sf.rowBg }};" style-hover="background:rgba(255,255,255,0.04)">
+          <span style="width:7px;height:7px;border-radius:50%;background:{{ sf.color }};box-shadow:{{ sf.dotShadow }};"></span>
+          <span style="flex:1;font-size:12px;color:#cfd3d8;">{{ sf.label }}</span>
+          <span style="font-size:11px;color:{{ sf.countColor }};font-variant-numeric:tabular-nums;font-weight:{{ sf.weight }};">{{ sf.count }}</span>
+        </div>
+      </sc-for>
+    </div>
+
+    <div style="height:1px;background:#1b1e23;margin:10px 14px;"></div>
+
+    <div style="padding:0 14px;">
+      <div style="font-size:9.5px;letter-spacing:0.16em;color:#5f656e;font-weight:600;margin-bottom:10px;">PROFILE</div>
+      <div style="display:flex;flex-direction:column;gap:6px;">
+        <sc-for list="{{ typeFilters }}" as="tf" hint-placeholder-count="3">
+          <div sc-camel-on-click="{{ tf.onClick }}" style="display:flex;align-items:center;gap:8px;padding:6px 9px;border-radius:5px;border:1px solid {{ tf.chipBorder }};background:{{ tf.chipBg }};cursor:pointer;" style-hover="border-color:#3a4048">
+            <span style="width:6px;height:6px;border-radius:50%;background:{{ tf.color }};"></span>
+            <span style="flex:1;font-size:11.5px;color:#cfd3d8;">{{ tf.label }}</span>
+            <span style="font-size:10px;color:#5f656e;font-variant-numeric:tabular-nums;">{{ tf.count }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="flex:1;"></div>
+
+    <div style="padding:14px;border-top:1px solid #1b1e23;">
+      <div style="font-size:9.5px;letter-spacing:0.16em;color:#5f656e;font-weight:600;margin-bottom:11px;">LAST 24H</div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <sc-for list="{{ stats }}" as="st" hint-placeholder-count="4">
+          <div style="display:flex;align-items:baseline;justify-content:space-between;">
+            <span style="font-size:11px;color:#7e858f;">{{ st.label }}</span>
+            <span style="font-size:13px;color:#e6e8ea;font-variant-numeric:tabular-nums;font-weight:500;">{{ st.value }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============ MAIN GRID ============ -->
+  <main style="grid-row:2;display:flex;flex-direction:column;overflow:hidden;background:#0c0d0f;">
+    <sc-if value="{{ isFleetView }}" hint-placeholder-val="{{ true }}">
+    <div style="display:flex;align-items:center;gap:14px;padding:11px 18px;border-bottom:1px solid #1b1e23;flex-shrink:0;">
+      <div style="display:flex;align-items:baseline;gap:9px;">
+        <span style="font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;">{{ filteredCount }}</span>
+        <span style="font-size:11px;color:#5f656e;letter-spacing:0.04em;">/ {{ counts.total }} · {{ filterLabel }}</span>
+      </div>
+      <div style="flex:1;"></div>
+      <div sc-camel-on-click="{{ selectAllVisible }}" style="display:flex;align-items:center;gap:7px;font-size:11px;color:#9aa0a8;padding:5px 10px;border:1px solid #24272d;border-radius:5px;cursor:pointer;" style-hover="border-color:#3a4048;color:#cfd3d8">
+        <span style="width:12px;height:12px;border:1px solid #5f656e;border-radius:3px;display:inline-block;"></span>
+        SELECT ALL
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;font-size:11px;color:#5f656e;">
+        <span style="width:6px;height:6px;border-radius:50%;background:{{ liveDot }};"></span>
+        auto-refresh 1s
+      </div>
+    </div>
+
+    <div style="flex:1;overflow-y:auto;padding:16px 18px;">
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax({{ gridMin }},1fr));gap:11px;align-content:start;">
+        <sc-for list="{{ visibleAgents }}" as="a" hint-placeholder-count="9">
+          <div sc-camel-on-click="{{ a.onFocus }}" style="position:relative;display:flex;flex-direction:column;gap:8px;padding:{{ cardPad }};background:{{ a.cardBg }};border:1px solid {{ a.cardBorder }};border-radius:7px;cursor:pointer;overflow:hidden;transition:border-color 0.12s,background 0.12s;" style-hover="border-color:#3a4048">
+            <div style="position:absolute;left:0;top:0;bottom:0;width:2px;background:{{ a.statusColor }};opacity:{{ a.barOpacity }};"></div>
+
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <div style="display:flex;align-items:center;gap:7px;min-width:0;">
+                <span style="width:7px;height:7px;border-radius:50%;background:{{ a.statusColor }};animation:{{ a.dotAnim }};box-shadow:0 0 6px {{ a.statusColor }};flex-shrink:0;"></span>
+                <span style="font-size:8.5px;letter-spacing:0.13em;font-weight:600;color:{{ a.statusColor }};">{{ a.statusLabel }}</span>
+              </div>
+              <div sc-camel-on-click="{{ a.onToggle }}" style="width:16px;height:16px;border-radius:4px;border:1px solid {{ a.checkBorder }};background:{{ a.checkBg }};display:flex;align-items:center;justify-content:center;flex-shrink:0;cursor:pointer;" style-hover="border-color:#5f656e">
+                <sc-if value="{{ a.selected }}" hint-placeholder-val="{{ false }}"><span style="font-size:11px;color:#0c0d0f;font-weight:700;line-height:1;">✓</span></sc-if>
+              </div>
+            </div>
+
+            <div style="min-width:0;">
+              <div style="font-size:13px;font-weight:600;color:#e6e8ea;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0.01em;">{{ a.name }}</div>
+              <div style="display:flex;align-items:center;gap:7px;margin-top:3px;">
+                <span style="font-size:9px;color:{{ a.typeColor }};background:{{ a.typeBg }};border-radius:3px;padding:1px 5px;letter-spacing:0.04em;">{{ a.type }}</span>
+                <span style="width:5px;height:5px;border-radius:50%;background:{{ a.providerColor }};flex-shrink:0;"></span>
+                <span style="font-size:10px;color:#5f656e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ a.model }}</span>
+              </div>
+            </div>
+
+            <div style="font-size:10.5px;color:{{ a.stateColor }};white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:14px;">{{ a.stateLine }}</div>
+
+            <sc-if value="{{ a.hasProgress }}" hint-placeholder-val="{{ false }}">
+              <div style="height:3px;background:#1b1e23;border-radius:2px;overflow:hidden;">
+                <div style="height:100%;width:{{ a.progressW }};background:{{ a.statusColor }};border-radius:2px;transition:width 0.6s linear;"></div>
+              </div>
+            </sc-if>
+
+            <div style="display:flex;align-items:center;gap:10px;padding-top:2px;border-top:1px solid #1b1e23;margin-top:2px;font-size:10px;color:#5f656e;font-variant-numeric:tabular-nums;">
+              <span>{{ a.m1 }}</span>
+              <span style="color:{{ a.m2c }};">{{ a.m2 }} err</span>
+              <span style="flex:1;text-align:right;">{{ a.m3 }}</span>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- MEMORY BANK VIEW -->
+    <sc-if value="{{ isMemoryView }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;align-items:center;gap:18px;padding:11px 18px;border-bottom:1px solid #1b1e23;flex-shrink:0;">
+        <div style="display:flex;align-items:baseline;gap:9px;">
+          <span style="font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;">{{ totalMemKb }}kb</span>
+          <span style="font-size:11px;color:#5f656e;letter-spacing:0.04em;">across {{ counts.total }} agents</span>
+        </div>
+        <div style="flex:1;min-width:0;"></div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;min-width:0;">
+          <sc-for list="{{ providerBreakdown }}" as="pb" hint-placeholder-count="4">
+            <span style="font-size:10px;color:{{ pb.color }};background:rgba(255,255,255,0.04);border-radius:4px;padding:3px 9px;">{{ pb.label }} · {{ pb.count }}</span>
+          </sc-for>
+        </div>
+      </div>
+      <div style="flex:1;overflow-y:auto;padding:12px 18px 18px;">
+        <sc-for list="{{ memoryBank }}" as="mb" hint-placeholder-count="10">
+          <div style="position:relative;display:flex;align-items:center;gap:14px;padding:11px 14px;background:#15171b;border:1px solid #22262d;border-radius:7px;margin-bottom:8px;">
+            <span style="width:7px;height:7px;border-radius:50%;background:{{ mb.typeColor }};flex-shrink:0;"></span>
+            <div style="width:160px;flex-shrink:0;font-size:12px;font-weight:600;color:#e6e8ea;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ mb.name }}</div>
+            <div style="width:100px;flex-shrink:0;font-size:10px;color:{{ mb.providerColor }};white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ mb.providerLabel }}</div>
+            <div style="flex:1;min-width:0;font-size:11px;color:#9aa0a8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ mb.preview }}</div>
+            <div style="width:56px;flex-shrink:0;font-size:12px;color:#e6e8ea;font-variant-numeric:tabular-nums;text-align:right;">{{ mb.sizeKb }}kb</div>
+            <div style="width:74px;flex-shrink:0;font-size:10px;color:#5f656e;text-align:right;">{{ mb.updatedLabel }}</div>
+            <div style="display:flex;gap:6px;flex-shrink:0;">
+              <div sc-camel-on-click="{{ mb.onExport }}" style="font-size:10px;color:#9aa0a8;padding:5px 9px;border:1px solid #24272d;border-radius:5px;cursor:pointer;" style-hover="border-color:#3a4048;color:#cfd3d8">Export</div>
+              <div sc-camel-on-click="{{ mb.onHandoff }}" style="font-size:10px;color:#8fcdef;padding:5px 9px;border:1px solid #24272d;border-radius:5px;cursor:pointer;" style-hover="border-color:#58b6e6">Handoff</div>
+              <div sc-camel-on-click="{{ mb.onClear }}" style="font-size:10px;color:#f0857c;padding:5px 9px;border:1px solid #24272d;border-radius:5px;cursor:pointer;" style-hover="border-color:#f25a4e">Clear</div>
+            </div>
+            <sc-if value="{{ mb.handoffOpen }}" hint-placeholder-val="{{ false }}">
+              <div style="position:absolute;right:14px;top:100%;margin-top:4px;background:#1b1e23;border:1px solid #2e323a;border-radius:7px;padding:6px;max-height:220px;overflow-y:auto;z-index:20;min-width:180px;box-shadow:0 12px 30px -6px rgba(0,0,0,0.6);">
+                <sc-for list="{{ mb.handoffTargets }}" as="ht" hint-placeholder-count="4">
+                  <div sc-camel-on-click="{{ ht.onClick }}" style="padding:7px 9px;font-size:11px;color:#cfd3d8;border-radius:5px;cursor:pointer;" style-hover="background:#22262d">{{ ht.name }}</div>
+                </sc-for>
+              </div>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+  </main>
+
+  <!-- ============ RIGHT PANEL ============ -->
+  <aside style="grid-row:2;background:#0e0f12;border-left:1px solid #20242b;overflow:hidden;display:flex;flex-direction:column;">
+
+    <!-- DEFAULT: FLEET ACTIVITY -->
+    <sc-if value="{{ noFocus }}" hint-placeholder-val="{{ true }}">
+      <div style="display:flex;flex-direction:column;height:100%;overflow:hidden;">
+        <div style="padding:14px 16px 12px;border-bottom:1px solid #1b1e23;flex-shrink:0;">
+          <div style="font-size:9.5px;letter-spacing:0.16em;color:#5f656e;font-weight:600;">FLEET ACTIVITY</div>
+          <div style="font-size:10.5px;color:#7e858f;margin-top:3px;">live event stream · all agents</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:13px;">
+            <sc-for list="{{ tiles }}" as="t" hint-placeholder-count="3">
+              <div style="background:#13151a;border:1px solid #20242b;border-radius:6px;padding:9px 10px;">
+                <div style="font-size:18px;font-weight:600;color:{{ t.c }};font-variant-numeric:tabular-nums;line-height:1;">{{ t.value }}</div>
+                <div style="font-size:8px;letter-spacing:0.1em;color:#5f656e;margin-top:5px;">{{ t.label }}</div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+        <div style="flex:1;overflow-y:auto;padding:8px 16px 16px;">
+          <sc-for list="{{ feed }}" as="f" hint-placeholder-count="10">
+            <div style="display:flex;gap:9px;padding:6px 0;border-bottom:1px solid #15171b;font-size:11px;align-items:baseline;">
+              <span style="color:#3a3e45;font-variant-numeric:tabular-nums;flex-shrink:0;font-size:10px;">{{ f.t }}</span>
+              <span style="color:{{ f.c }};flex-shrink:0;font-weight:500;">{{ f.name }}</span>
+              <span style="color:#9aa0a8;min-width:0;">{{ f.m }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- FOCUSED: AGENT DETAIL -->
+    <sc-if value="{{ focused }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;height:100%;overflow:hidden;">
+        <div style="padding:13px 16px;border-bottom:1px solid #1b1e23;flex-shrink:0;">
+          <div sc-camel-on-click="{{ clearFocus }}" style="display:inline-flex;align-items:center;gap:6px;font-size:10px;color:#7e858f;cursor:pointer;margin-bottom:11px;letter-spacing:0.08em;" style-hover="color:#cfd3d8">◂ BACK TO FLEET</div>
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;">
+            <div style="min-width:0;">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span style="width:8px;height:8px;border-radius:50%;background:{{ focused.statusColor }};animation:{{ focused.dotAnim }};box-shadow:0 0 8px {{ focused.statusColor }};"></span>
+                <span style="font-size:15px;font-weight:700;color:#e6e8ea;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ focused.name }}</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;margin-top:5px;font-size:10px;color:#5f656e;">
+                <span>{{ focused.id }}</span>
+                <span style="color:{{ focused.typeColor }};">{{ focused.type }}</span>
+                <span style="color:{{ focused.providerColor }};">{{ focused.providerLabel }}</span>
+                <span>{{ focused.model }}</span>
+              </div>
+              <div style="font-size:9.5px;color:#5f656e;margin-top:4px;">{{ focused.harnessLine }} · {{ focused.region }}</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="flex:1;overflow-y:auto;">
+          <!-- metrics grid -->
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#1b1e23;border-bottom:1px solid #1b1e23;">
+            <sc-for list="{{ focused.metrics }}" as="mt" hint-placeholder-count="8">
+              <div style="background:#0e0f12;padding:11px 14px;">
+                <div style="font-size:8.5px;letter-spacing:0.12em;color:#5f656e;">{{ mt.k }}</div>
+                <div style="font-size:15px;color:{{ mt.c }};font-variant-numeric:tabular-nums;margin-top:4px;font-weight:500;">{{ mt.v }}</div>
+              </div>
+            </sc-for>
+          </div>
+
+          <!-- current task -->
+          <div style="padding:14px 16px;border-bottom:1px solid #1b1e23;">
+            <div style="font-size:8.5px;letter-spacing:0.12em;color:#5f656e;margin-bottom:8px;">CURRENT TASK</div>
+            <div style="font-size:12px;color:#cfd3d8;line-height:1.5;">{{ focused.task }}</div>
+            <sc-if value="{{ focused.hasProgress }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;align-items:center;gap:9px;margin-top:10px;">
+                <div style="flex:1;height:4px;background:#1b1e23;border-radius:2px;overflow:hidden;">
+                  <div style="height:100%;width:{{ focused.progressW }};background:{{ focused.statusColor }};border-radius:2px;transition:width 0.6s linear;"></div>
+                </div>
+                <span style="font-size:11px;color:#9aa0a8;font-variant-numeric:tabular-nums;">{{ focused.progressW }}</span>
+              </div>
+            </sc-if>
+          </div>
+
+          <!-- schedule -->
+          <sc-if value="{{ focused.scheduleSummary }}" hint-placeholder-val="{{ false }}">
+            <div style="padding:12px 16px;border-bottom:1px solid #1b1e23;display:flex;align-items:center;gap:10px;">
+              <span style="font-size:8.5px;letter-spacing:0.12em;color:#5f656e;">SCHEDULE</span>
+              <span style="font-size:11.5px;color:#8fcdef;"><span style="color:#58b6e6;">⏱</span> runs {{ focused.scheduleSummary }}</span>
+            </div>
+          </sc-if>
+
+          <!-- claude.md -->
+          <div style="padding:13px 16px;border-bottom:1px solid #1b1e23;">
+            <div style="display:flex;align-items:center;gap:7px;margin-bottom:9px;">
+              <span style="width:5px;height:5px;border-radius:50%;background:{{ accent }};"></span>
+              <span style="font-size:8.5px;letter-spacing:0.12em;color:#5f656e;">CLAUDE.md</span>
+            </div>
+            <div style="background:#08090b;border:1px solid #1b1e23;border-radius:6px;padding:11px 12px;font-size:10.5px;line-height:1.6;color:#aeb4bb;white-space:pre-wrap;max-height:150px;overflow-y:auto;">{{ focused.claudeMd }}</div>
+          </div>
+
+          <!-- tooling -->
+          <div style="padding:13px 16px;border-bottom:1px solid #1b1e23;">
+            <div style="font-size:8.5px;letter-spacing:0.12em;color:#5f656e;margin-bottom:9px;">TOOLING · {{ focused.toolCount }}</div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;">
+              <sc-for list="{{ focused.toolsList }}" as="tl" hint-placeholder-count="5">
+                <span style="font-size:10px;color:#9aa0a8;background:#15171b;border:1px solid #22262d;border-radius:5px;padding:3px 8px;">{{ tl.label }}</span>
+              </sc-for>
+            </div>
+          </div>
+
+          <!-- memory -->
+          <div style="padding:13px 16px;border-bottom:1px solid #1b1e23;position:relative;">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:9px;">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span style="font-size:8.5px;letter-spacing:0.12em;color:#5f656e;">MEMORY</span>
+                <span style="font-size:10px;color:#9aa0a8;">{{ focused.memory.sizeKb }}kb · {{ focused.memory.updatedLabel }}</span>
+              </div>
+              <div style="display:flex;gap:5px;">
+                <div sc-camel-on-click="{{ focused.memory.onExport }}" style="font-size:9.5px;color:#9aa0a8;padding:4px 8px;border:1px solid #24272d;border-radius:5px;cursor:pointer;" style-hover="border-color:#3a4048;color:#cfd3d8">Export</div>
+                <div sc-camel-on-click="{{ focused.memory.onImport }}" style="font-size:9.5px;color:#9aa0a8;padding:4px 8px;border:1px solid #24272d;border-radius:5px;cursor:pointer;" style-hover="border-color:#3a4048;color:#cfd3d8">Import</div>
+                <div sc-camel-on-click="{{ focused.memory.onHandoff }}" style="font-size:9.5px;color:#8fcdef;padding:4px 8px;border:1px solid #24272d;border-radius:5px;cursor:pointer;" style-hover="border-color:#58b6e6">Handoff</div>
+                <div sc-camel-on-click="{{ focused.memory.onClear }}" style="font-size:9.5px;color:#f0857c;padding:4px 8px;border:1px solid #24272d;border-radius:5px;cursor:pointer;" style-hover="border-color:#f25a4e">Clear</div>
+              </div>
+            </div>
+            <div style="background:#08090b;border:1px solid #1b1e23;border-radius:6px;padding:10px 11px;font-size:10.5px;line-height:1.6;color:#aeb4bb;white-space:pre-wrap;max-height:110px;overflow-y:auto;">{{ focused.memory.content }}</div>
+            <sc-if value="{{ focused.handoffOpen }}" hint-placeholder-val="{{ false }}">
+              <div style="position:absolute;right:16px;top:38px;background:#1b1e23;border:1px solid #2e323a;border-radius:7px;padding:6px;max-height:200px;overflow-y:auto;z-index:20;min-width:180px;box-shadow:0 12px 30px -6px rgba(0,0,0,0.6);">
+                <div style="font-size:9px;color:#5f656e;padding:4px 9px 6px;letter-spacing:0.08em;">HAND OFF TO…</div>
+                <sc-for list="{{ focused.handoffTargets }}" as="ht" hint-placeholder-count="4">
+                  <div sc-camel-on-click="{{ ht.onClick }}" style="padding:7px 9px;font-size:11px;color:#cfd3d8;border-radius:5px;cursor:pointer;" style-hover="background:#22262d">{{ ht.name }}</div>
+                </sc-for>
+              </div>
+            </sc-if>
+          </div>
+
+          <!-- live log -->
+          <div style="padding:13px 16px 16px;">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:9px;">
+              <span style="font-size:8.5px;letter-spacing:0.12em;color:#5f656e;">LIVE LOG</span>
+              <span style="width:5px;height:5px;border-radius:50%;background:{{ liveDot }};animation:{{ liveAnim }};"></span>
+            </div>
+            <div style="background:#08090b;border:1px solid #1b1e23;border-radius:6px;padding:11px 12px;font-size:10.5px;line-height:1.7;">
+              <sc-for list="{{ focused.logRev }}" as="lg" hint-placeholder-count="8">
+                <div style="display:flex;gap:9px;align-items:baseline;">
+                  <span style="color:#3a3e45;font-variant-numeric:tabular-nums;flex-shrink:0;">{{ lg.t }}</span>
+                  <span style="color:{{ lg.c }};min-width:0;word-break:break-word;">{{ lg.m }}</span>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+
+        <!-- action bar -->
+        <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:#1b1e23;border-top:1px solid #1b1e23;flex-shrink:0;">
+          <sc-for list="{{ focused.actions }}" as="ac" hint-placeholder-count="5">
+            <div sc-camel-on-click="{{ ac.onClick }}" style="background:#0e0f12;padding:12px 4px;text-align:center;font-size:10px;letter-spacing:0.06em;color:{{ ac.color }};cursor:pointer;" style-hover="background:#16181c">
+              <div style="font-size:13px;margin-bottom:3px;">{{ ac.icon }}</div>{{ ac.label }}
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+  </aside>
+
+  <!-- ============ SPAWN AGENT MODAL ============ -->
+  <sc-if value="{{ showSpawn }}" hint-placeholder-val="{{ false }}">
+    <div sc-camel-on-click="{{ closeSpawn }}" style="position:fixed;inset:0;background:rgba(6,7,9,0.72);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;z-index:40;padding:24px;">
+      <div sc-camel-on-click="{{ stop }}" style="width:600px;max-width:100%;max-height:88vh;display:flex;flex-direction:column;background:#101216;border:1px solid #2a2e35;border-radius:12px;box-shadow:0 30px 80px -12px rgba(0,0,0,0.8);overflow:hidden;font-family:'IBM Plex Mono',monospace;">
+
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid #1f232a;flex-shrink:0;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div style="width:26px;height:26px;border-radius:6px;border:1px solid {{ accent }};display:flex;align-items:center;justify-content:center;background:rgba(76,208,125,0.08);"><span style="color:{{ accent }};font-size:16px;font-weight:700;line-height:1;">+</span></div>
+            <div>
+              <div style="font-size:13px;font-weight:700;letter-spacing:0.06em;">SPAWN AGENT</div>
+              <div style="font-size:9px;letter-spacing:0.14em;color:#5f656e;text-transform:uppercase;margin-top:2px;">configure new fleet agent</div>
+            </div>
+          </div>
+          <div sc-camel-on-click="{{ closeSpawn }}" style="width:28px;height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#7e858f;cursor:pointer;font-size:14px;" style-hover="background:#1b1e23;color:#cfd3d8">✕</div>
+        </div>
+
+        <div style="flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:18px;">
+
+          <!-- live preview -->
+          <div style="display:flex;gap:12px;padding:13px;background:#15171b;border:1px solid #22262d;border-radius:8px;position:relative;overflow:hidden;">
+            <div style="position:absolute;left:0;top:0;bottom:0;width:2px;background:{{ previewAgent.statusColor }};"></div>
+            <div style="display:flex;flex-direction:column;gap:7px;flex:1;min-width:0;">
+              <div style="display:flex;align-items:center;gap:7px;">
+                <span style="width:7px;height:7px;border-radius:50%;background:{{ previewAgent.statusColor }};animation:{{ previewAgent.dotAnim }};box-shadow:0 0 6px {{ previewAgent.statusColor }};"></span>
+                <span style="font-size:8.5px;letter-spacing:0.13em;font-weight:600;color:{{ previewAgent.statusColor }};">{{ previewAgent.statusLabel }}</span>
+              </div>
+              <div style="font-size:13px;font-weight:600;color:#e6e8ea;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ previewAgent.name }}</div>
+              <div style="display:flex;align-items:center;gap:7px;">
+                <span style="font-size:9px;color:{{ previewAgent.typeColor }};background:{{ previewAgent.typeBg }};border-radius:3px;padding:1px 5px;">{{ previewAgent.type }}</span>
+                <span style="width:5px;height:5px;border-radius:50%;background:{{ previewAgent.providerColor }};flex-shrink:0;"></span>
+                <span style="font-size:10px;color:#5f656e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ previewAgent.model }} · {{ previewAgent.region }}</span>
+              </div>
+              <div style="font-size:9px;color:#5f656e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ previewAgent.harnessLine }}</div>
+              <div style="font-size:10.5px;color:#9aa0a8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ previewAgent.stateLine }}</div>
+            </div>
+            <div style="font-size:8px;letter-spacing:0.14em;color:#5f656e;align-self:flex-start;">PREVIEW</div>
+          </div>
+
+          <!-- name -->
+          <div>
+            <div style="font-size:9.5px;letter-spacing:0.14em;color:#5f656e;font-weight:600;margin-bottom:8px;">NAME</div>
+            <input value="{{ draft.name }}" sc-camel-on-change="{{ onDraftName }}" placeholder="{{ draft.namePlaceholder }}" style="width:100%;background:#0c0d0f;border:1px solid #24272d;border-radius:6px;padding:10px 12px;color:#e6e8ea;font-family:inherit;font-size:12.5px;outline:none;" style-focus="border-color:#3a4048">
+          </div>
+
+          <!-- base profile -->
+          <div>
+            <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:8px;">
+              <div style="font-size:9.5px;letter-spacing:0.14em;color:#5f656e;font-weight:600;">BASE PROFILE</div>
+              <div style="font-size:9px;color:#3a3e45;">loads a CLAUDE.md + tool preset</div>
+            </div>
+            <div style="display:flex;gap:2px;background:#0c0d0f;border:1px solid #24272d;border-radius:7px;padding:3px;">
+              <sc-for list="{{ dTypeOpts }}" as="o" hint-placeholder-count="3">
+                <div sc-camel-on-click="{{ o.onClick }}" style="flex:1;text-align:center;padding:8px;font-size:11.5px;border-radius:5px;cursor:pointer;background:{{ o.optBg }};color:{{ o.optColor }};transition:background 0.1s;">{{ o.label }}</div>
+              </sc-for>
+            </div>
+          </div>
+
+          <!-- model -->
+          <div>
+            <div style="font-size:9.5px;letter-spacing:0.14em;color:#5f656e;font-weight:600;margin-bottom:8px;">MODEL</div>
+            <div style="display:flex;gap:2px;background:#0c0d0f;border:1px solid #24272d;border-radius:7px;padding:3px;">
+              <sc-for list="{{ dModelOpts }}" as="o" hint-placeholder-count="3">
+                <div sc-camel-on-click="{{ o.onClick }}" style="flex:1;text-align:center;padding:8px;font-size:11.5px;border-radius:5px;cursor:pointer;background:{{ o.optBg }};color:{{ o.optColor }};transition:background 0.1s;">{{ o.label }}</div>
+              </sc-for>
+            </div>
+          </div>
+
+          <!-- inference provider / model -->
+          <div>
+            <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:8px;">
+              <div style="font-size:9.5px;letter-spacing:0.14em;color:#5f656e;font-weight:600;">INFERENCE PROVIDER</div>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px;">
+              <sc-for list="{{ providerOpts }}" as="p" hint-placeholder-count="6">
+                <div sc-camel-on-click="{{ p.onClick }}" style="text-align:center;padding:8px 4px;font-size:11px;border-radius:6px;cursor:pointer;background:{{ p.optBg }};color:{{ p.optColor }};border:1px solid #24272d;">{{ p.label }}</div>
+              </sc-for>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <sc-for list="{{ modelOpts }}" as="m" hint-placeholder-count="3">
+                <div sc-camel-on-click="{{ m.onClick }}" style="padding:7px 12px;border:1px solid {{ m.chipBorder }};background:{{ m.chipBg }};color:{{ m.chipColor }};border-radius:6px;font-size:11px;cursor:pointer;">{{ m.label }}</div>
+              </sc-for>
+            </div>
+          </div>
+
+          <!-- claude.md runtime config -->
+          <div>
+            <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:8px;">
+              <div style="font-size:9.5px;letter-spacing:0.14em;color:#5f656e;font-weight:600;">RUNTIME CONFIG</div>
+              <div style="font-size:9px;color:#3a3e45;">this file defines the agent</div>
+            </div>
+            <div style="border:1px solid #24272d;border-radius:7px;overflow:hidden;background:#0c0d0f;">
+              <div style="display:flex;align-items:center;gap:7px;padding:7px 11px;background:#13151a;border-bottom:1px solid #1f232a;">
+                <span style="width:6px;height:6px;border-radius:50%;background:{{ accent }};"></span>
+                <span style="font-size:10.5px;color:#cfd3d8;letter-spacing:0.04em;">CLAUDE.md</span>
+                <span style="flex:1;"></span>
+                <span style="font-size:9px;color:#5f656e;">{{ claudeLines }} lines</span>
+              </div>
+              <textarea value="{{ draftClaude }}" sc-camel-on-change="{{ onClaude }}" rows="7" spellcheck="false" style="width:100%;resize:vertical;background:transparent;border:none;padding:11px 12px;color:#c7ccd2;font-family:inherit;font-size:11.5px;line-height:1.6;outline:none;min-height:128px;display:block;"></textarea>
+            </div>
+          </div>
+
+          <!-- tooling -->
+          <div>
+            <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:8px;">
+              <div style="font-size:9.5px;letter-spacing:0.14em;color:#5f656e;font-weight:600;">TOOLING</div>
+              <div style="font-size:9px;color:#5f656e;">{{ toolCount }} added to runtime</div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;">
+              <sc-for list="{{ toolGrid }}" as="tl" hint-placeholder-count="12">
+                <div sc-camel-on-click="{{ tl.onClick }}" style="display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid {{ tl.chipBorder }};background:{{ tl.chipBg }};border-radius:6px;cursor:pointer;">
+                  <span style="width:14px;height:14px;border-radius:4px;border:1px solid {{ tl.boxBorder }};background:{{ tl.boxBg }};display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                    <sc-if value="{{ tl.on }}" hint-placeholder-val="{{ false }}"><span style="font-size:10px;color:#0c0d0f;font-weight:700;line-height:1;">✓</span></sc-if>
+                  </span>
+                  <span style="font-size:11px;color:{{ tl.textColor }};white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ tl.label }}</span>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+
+          <!-- harness -->
+          <div>
+            <div style="font-size:9.5px;letter-spacing:0.14em;color:#5f656e;font-weight:600;margin-bottom:8px;">RUNTIME SCAFFOLD</div>
+            <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:14px;">
+              <sc-for list="{{ scaffoldOpts }}" as="s" hint-placeholder-count="4">
+                <div sc-camel-on-click="{{ s.onClick }}" style="padding:10px 11px;border:1px solid {{ s.cardBorder }};background:{{ s.cardBg }};border-radius:8px;cursor:pointer;">
+                  <div style="font-size:11.5px;font-weight:600;color:#e6e8ea;">{{ s.label }}</div>
+                  <div style="font-size:9px;color:#7e858f;margin-top:3px;">{{ s.desc }}</div>
+                </div>
+              </sc-for>
+            </div>
+            <div style="font-size:9.5px;letter-spacing:0.14em;color:#5f656e;font-weight:600;margin-bottom:8px;">SANDBOX</div>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
+              <sc-for list="{{ sandboxOpts }}" as="sb" hint-placeholder-count="3">
+                <div sc-camel-on-click="{{ sb.onClick }}" style="padding:10px 9px;border:1px solid {{ sb.cardBorder }};background:{{ sb.cardBg }};border-radius:8px;cursor:pointer;">
+                  <div style="font-size:11px;font-weight:600;color:#e6e8ea;">{{ sb.label }}</div>
+                  <div style="font-size:8.5px;color:#7e858f;margin-top:3px;">{{ sb.desc }}</div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+
+          <!-- trigger -->
+          <div>
+            <div style="font-size:9.5px;letter-spacing:0.14em;color:#5f656e;font-weight:600;margin-bottom:8px;">TRIGGER MODE</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
+              <sc-for list="{{ dTrigOpts }}" as="t" hint-placeholder-count="3">
+                <div sc-camel-on-click="{{ t.onClick }}" style="padding:12px 11px;border:1px solid {{ t.cardBorder }};background:{{ t.cardBg }};border-radius:8px;cursor:pointer;transition:border-color 0.12s,background 0.12s;">
+                  <div style="font-size:15px;color:{{ t.iconColor }};margin-bottom:7px;line-height:1;">{{ t.icon }}</div>
+                  <div style="font-size:12px;font-weight:600;color:#e6e8ea;">{{ t.title }}</div>
+                  <div style="font-size:9.5px;color:#7e858f;margin-top:3px;line-height:1.3;">{{ t.desc }}</div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+
+          <!-- schedule (scheduled only) -->
+          <sc-if value="{{ showInterval }}" hint-placeholder-val="{{ false }}">
+            <div style="border:1px solid #1f232a;border-radius:8px;padding:14px;background:#0d0f13;">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+                <div style="font-size:9.5px;letter-spacing:0.14em;color:#5f656e;font-weight:600;">SCHEDULE</div>
+                <div style="display:flex;gap:2px;background:#0c0d0f;border:1px solid #24272d;border-radius:6px;padding:2px;">
+                  <sc-for list="{{ schedModeOpts }}" as="sm" hint-placeholder-count="2">
+                    <div sc-camel-on-click="{{ sm.onClick }}" style="padding:4px 13px;font-size:10.5px;border-radius:4px;cursor:pointer;background:{{ sm.optBg }};color:{{ sm.optColor }};">{{ sm.label }}</div>
+                  </sc-for>
+                </div>
+              </div>
+
+              <sc-if value="{{ isInterval }}" hint-placeholder-val="{{ true }}">
+                <div style="display:flex;flex-direction:column;gap:10px;">
+                  <div style="display:flex;align-items:center;gap:9px;flex-wrap:wrap;">
+                    <span style="font-size:11.5px;color:#7e858f;">every</span>
+                    <input value="{{ draftEvery }}" sc-camel-on-change="{{ onEvery }}" inputmode="numeric" style="width:62px;background:#0c0d0f;border:1px solid #24272d;border-radius:6px;padding:8px 10px;color:#e6e8ea;font-family:inherit;font-size:12.5px;text-align:center;outline:none;" style-focus="border-color:#3a4048">
+                    <div style="display:flex;gap:2px;background:#0c0d0f;border:1px solid #24272d;border-radius:6px;padding:2px;">
+                      <sc-for list="{{ unitOpts }}" as="u" hint-placeholder-count="3">
+                        <div sc-camel-on-click="{{ u.onClick }}" style="padding:6px 13px;font-size:10.5px;border-radius:4px;cursor:pointer;background:{{ u.optBg }};color:{{ u.optColor }};">{{ u.label }}</div>
+                      </sc-for>
+                    </div>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:9px;flex-wrap:wrap;">
+                    <span style="font-size:11.5px;color:#7e858f;">starting</span>
+                    <input type="date" value="{{ draftStartDate }}" sc-camel-on-change="{{ onStartDate }}" style="background:#0c0d0f;border:1px solid #24272d;border-radius:6px;padding:8px 10px;color:#e6e8ea;font-family:inherit;font-size:11.5px;outline:none;color-scheme:dark;" style-focus="border-color:#3a4048">
+                    <input type="time" value="{{ draftStartTime }}" sc-camel-on-change="{{ onStartTime }}" style="background:#0c0d0f;border:1px solid #24272d;border-radius:6px;padding:8px 10px;color:#e6e8ea;font-family:inherit;font-size:11.5px;outline:none;color-scheme:dark;" style-focus="border-color:#3a4048">
+                  </div>
+                </div>
+              </sc-if>
+
+              <sc-if value="{{ isCron }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;flex-direction:column;gap:10px;">
+                  <div style="display:flex;align-items:center;gap:9px;background:#0c0d0f;border:1px solid #24272d;border-radius:6px;padding:0 11px;">
+                    <span style="font-size:12px;color:#5f656e;">⌗</span>
+                    <input value="{{ draftCron }}" sc-camel-on-change="{{ onCron }}" spellcheck="false" placeholder="*/15 * * * *" style="flex:1;background:transparent;border:none;padding:9px 0;color:#8fcdef;font-family:inherit;font-size:12.5px;letter-spacing:0.08em;outline:none;">
+                  </div>
+                  <div style="display:flex;gap:7px;flex-wrap:wrap;">
+                    <sc-for list="{{ cronPresets }}" as="cp" hint-placeholder-count="4">
+                      <div sc-camel-on-click="{{ cp.onClick }}" style="padding:6px 11px;border:1px solid {{ cp.chipBorder }};background:{{ cp.chipBg }};color:{{ cp.chipColor }};border-radius:6px;font-size:10.5px;cursor:pointer;">{{ cp.label }}</div>
+                    </sc-for>
+                  </div>
+                  <div style="font-size:9px;color:#3a3e45;letter-spacing:0.04em;">min · hour · day · month · weekday</div>
+                </div>
+              </sc-if>
+
+              <div style="margin-top:12px;padding-top:11px;border-top:1px solid #1b1e23;font-size:11px;color:#9aa0a8;display:flex;align-items:center;gap:7px;">
+                <span style="color:#58b6e6;">⏱</span> runs {{ schedSummary }}
+              </div>
+            </div>
+          </sc-if>
+
+          <!-- region + instances -->
+          <div style="display:flex;gap:18px;align-items:flex-start;">
+            <div style="flex:1;min-width:0;">
+              <div style="font-size:9.5px;letter-spacing:0.14em;color:#5f656e;font-weight:600;margin-bottom:8px;">REGION</div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <sc-for list="{{ dRegionOpts }}" as="r" hint-placeholder-count="4">
+                  <div sc-camel-on-click="{{ r.onClick }}" style="padding:7px 11px;border:1px solid {{ r.chipBorder }};background:{{ r.chipBg }};color:{{ r.chipColor }};border-radius:6px;font-size:11px;cursor:pointer;">{{ r.label }}</div>
+                </sc-for>
+              </div>
+            </div>
+            <div style="flex-shrink:0;">
+              <div style="font-size:9.5px;letter-spacing:0.14em;color:#5f656e;font-weight:600;margin-bottom:8px;">INSTANCES</div>
+              <div style="display:flex;align-items:center;border:1px solid #24272d;border-radius:6px;overflow:hidden;">
+                <div sc-camel-on-click="{{ countDec }}" style="width:36px;height:38px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#9aa0a8;font-size:17px;" style-hover="background:#1b1e23">−</div>
+                <div style="width:42px;text-align:center;font-size:14px;font-variant-numeric:tabular-nums;border-left:1px solid #24272d;border-right:1px solid #24272d;line-height:38px;">{{ draft.count }}</div>
+                <div sc-camel-on-click="{{ countInc }}" style="width:36px;height:38px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#9aa0a8;font-size:16px;" style-hover="background:#1b1e23">+</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- memory -->
+          <div>
+            <div style="font-size:9.5px;letter-spacing:0.14em;color:#5f656e;font-weight:600;margin-bottom:8px;">MEMORY</div>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
+              <sc-for list="{{ memSourceOpts }}" as="ms" hint-placeholder-count="3">
+                <div sc-camel-on-click="{{ ms.onClick }}" style="padding:10px 9px;border:1px solid {{ ms.cardBorder }};background:{{ ms.cardBg }};border-radius:8px;cursor:pointer;">
+                  <div style="font-size:11px;font-weight:600;color:#e6e8ea;">{{ ms.label }}</div>
+                  <div style="font-size:8.5px;color:#7e858f;margin-top:3px;line-height:1.3;">{{ ms.desc }}</div>
+                </div>
+              </sc-for>
+            </div>
+            <sc-if value="{{ isClone }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;max-height:120px;overflow-y:auto;">
+                <sc-for list="{{ cloneFromOpts }}" as="cf" hint-placeholder-count="4">
+                  <div sc-camel-on-click="{{ cf.onClick }}" style="padding:6px 11px;border:1px solid {{ cf.chipBorder }};background:{{ cf.chipBg }};color:{{ cf.chipColor }};border-radius:6px;font-size:10.5px;cursor:pointer;">{{ cf.label }}</div>
+                </sc-for>
+              </div>
+            </sc-if>
+            <sc-if value="{{ isImport }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;align-items:center;gap:10px;margin-top:10px;">
+                <div sc-camel-on-click="{{ onTriggerImport }}" style="font-size:11px;color:#cfd3d8;padding:8px 14px;border:1px solid #24272d;border-radius:6px;cursor:pointer;" style-hover="border-color:#3a4048">Choose file…</div>
+                <span style="font-size:10.5px;color:#5f656e;">{{ importedLabel }}</span>
+              </div>
+            </sc-if>
+          </div>
+
+        </div>
+
+        <div style="display:flex;align-items:center;justify-content:flex-end;gap:10px;padding:14px 18px;border-top:1px solid #1f232a;flex-shrink:0;">
+          <div sc-camel-on-click="{{ closeSpawn }}" style="font-size:12px;color:#9aa0a8;padding:9px 16px;border-radius:7px;border:1px solid #2a2e35;cursor:pointer;" style-hover="border-color:#3a4048;color:#cfd3d8">Cancel</div>
+          <div sc-camel-on-click="{{ doSpawn }}" style="display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:0.04em;color:#0c0d0f;background:{{ accent }};padding:9px 18px;border-radius:7px;cursor:pointer;" style-hover="filter:brightness(1.08)"><span style="font-size:13px;line-height:1;">▸</span>{{ spawnLabel }}</div>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ============ BULK ACTION BAR ============ -->
+  <sc-if value="{{ hasSelection }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;left:50%;bottom:22px;transform:translateX(-50%);display:flex;align-items:center;gap:4px;background:#16181c;border:1px solid #2e323a;border-radius:10px;padding:8px 8px 8px 14px;box-shadow:0 16px 40px -8px rgba(0,0,0,0.7),0 0 0 1px rgba(0,0,0,0.3);z-index:30;animation:slideup 0.22s cubic-bezier(0.2,0.8,0.2,1);">
+      <span style="font-size:12px;color:#e6e8ea;font-weight:600;font-variant-numeric:tabular-nums;">{{ selectedCount }}</span>
+      <span style="font-size:11px;color:#7e858f;margin-right:8px;">selected</span>
+      <div style="width:1px;height:20px;background:#2e323a;margin-right:6px;"></div>
+      <sc-for list="{{ bulkButtons }}" as="b" hint-placeholder-count="4">
+        <div sc-camel-on-click="{{ b.onClick }}" style="display:flex;align-items:center;gap:6px;font-size:11px;color:#cfd3d8;padding:7px 11px;border-radius:6px;cursor:pointer;" style-hover="background:#22262d">
+          <span style="font-size:12px;color:{{ b.color }};">{{ b.icon }}</span>{{ b.label }}
+        </div>
+      </sc-for>
+      <div style="width:1px;height:20px;background:#2e323a;margin:0 6px;"></div>
+      <div sc-camel-on-click="{{ clearSelection }}" style="font-size:11px;color:#7e858f;padding:7px 10px;border-radius:6px;cursor:pointer;" style-hover="background:#22262d;color:#cfd3d8">clear</div>
+    </div>
+  </sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{
+  &quot;$preview&quot;: { &quot;width&quot;: &quot;100%&quot;, &quot;height&quot;: &quot;100%&quot; },
+  &quot;liveUpdates&quot;: { &quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Behavior&quot; },
+  &quot;density&quot;: { &quot;editor&quot;: &quot;enum&quot;, &quot;options&quot;: [&quot;comfortable&quot;, &quot;compact&quot;], &quot;default&quot;: &quot;comfortable&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Layout&quot; },
+  &quot;accent&quot;: { &quot;editor&quot;: &quot;color&quot;, &quot;default&quot;: &quot;#4cd07d&quot;, &quot;options&quot;: [&quot;#4cd07d&quot;, &quot;#58b6e6&quot;, &quot;#e6b53d&quot;, &quot;#b08cf0&quot;], &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Theme&quot; }
+}">
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const agents = this.buildAgents();
+    const feed = [];
+    agents.filter(a => a.status === 'active').slice(0, 7).forEach(a => {
+      feed.push({ t: this.nowStr(), name: a.name, c: '#4cd07d', m: 'running · ' + a.task, lvl: 'info' });
+    });
+    this.state = { agents, query: '', statusFilter: 'all', typeFilter: 'all', selected: {}, focusedId: null, clock: this.nowStr(), feed, showSpawn: false, draft: this.defaultDraft(), viewMode: 'fleet', handoffFor: null };
+  }
+
+  componentDidMount() { this.timer = setInterval(() => this.tick(), 1000); }
+  componentWillUnmount() { clearInterval(this.timer); }
+
+  // ---- helpers ----
+  rint(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
+  clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+  nowStr() { const d = new Date(); const p = n => String(n).padStart(2, '0'); return p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds()); }
+  fmt(s) { s = Math.max(0, Math.floor(s)); const m = Math.floor(s / 60), ss = s % 60; return String(m).padStart(2, '0') + ':' + String(ss).padStart(2, '0'); }
+  fmtShort(s) { s = Math.floor(s); if (s < 60) return s + 's'; if (s < 3600) return Math.floor(s / 60) + 'm'; return Math.floor(s / 3600) + 'h ' + Math.floor((s % 3600) / 60) + 'm'; }
+
+  pickTask(type) {
+    const P = {
+      coding: ['Reviewing PR #' + this.rint(4200, 4999), 'Refactoring auth module', 'Running test suite (412)', 'Fixing build #' + this.rint(900, 999), 'Migrating schema v' + this.rint(3, 9), 'Bumping 14 dependencies', 'Patching CVE-2026-' + this.rint(1000, 9999), 'Generating API docs'],
+      research: ['Synthesizing 14 sources', 'Crawling 38 competitor pages', 'Extracting citations', 'Summarizing Q2 earnings call', 'Benchmarking 6 models', 'Mapping market segments', 'Fact-checking draft v3'],
+      support: ['Triaging ticket #' + this.rint(80000, 89999), 'Drafting reply to #' + this.rint(80000, 89999), 'Routing escalation queue', 'Sentiment on 220 tickets', 'Tagging inbox backlog', 'Summarizing CSAT survey']
+    };
+    return this.pick(P[type]);
+  }
+  pickError() { return this.pick(['rate limit exceeded (429)', 'tool timeout after 30s', 'OOM · heap exhausted', 'auth token expired', 'upstream 503 · model gw', 'context overflow 200k', 'sandbox crashed', 'loop guard tripped']); }
+  streamLine(type) {
+    const L = {
+      coding: ['cloned octo/api@main', 'npm ci · 1284 pkgs', 'running 412 tests…', 'tests 408/412 pass', 'lint: 3 warnings', 'applied patch auth.go', 'diff +142 −38', 'pushed agent/fix-' + this.rint(10, 99)],
+      research: ['fetched 14 sources', 'parsed 220 claims', 'dedup → 180 unique', 'scoring relevance', 'embedding 1.2k chunks', 'cross-checking dates', 'drafting section 3/5'],
+      support: ['classified → billing', 'confidence 0.92', 'drafted reply', 'routed to tier-2', 'sentiment: negative', 'linked KB-2281', 'SLA 38m remaining']
+    };
+    return this.pick(L[type]);
+  }
+
+  buildAgents() {
+    const T = ['coding', 'research', 'support'];
+    const names = {
+      coding: ['code-reviewer', 'pr-synth', 'refactor-bot', 'test-writer', 'build-fixer', 'lint-daemon', 'migrate-runner', 'dep-bumper', 'sast-scanner', 'doc-gen'],
+      research: ['research-scout', 'web-crawler', 'doc-synth', 'citation-chk', 'market-analyst', 'paper-reader', 'trend-watch', 'data-miner'],
+      support: ['support-triage', 'ticket-router', 'faq-responder', 'sentiment-w', 'escalation', 'churn-predict', 'csat-analyzer']
+    };
+    const regions = ['us-east-1', 'us-west-2', 'eu-west-1', 'ap-south-1'];
+    const providers = ['anthropic', 'openai', 'google', 'openrouter', 'minimax', 'selfhosted'];
+    const scaffolds = this.scaffoldCatalog().map(s => s[0]);
+    const sandboxes = this.sandboxCatalog().map(s => s[0]);
+    const out = []; let idn = 1042;
+    for (let i = 0; i < 30; i++) {
+      const type = T[i % 3];
+      const base = names[type][Math.floor(Math.random() * names[type].length)];
+      const name = base + '-' + String((i % 9) + 1).padStart(2, '0');
+      const r = Math.random();
+      const status = r < 0.36 ? 'active' : r < 0.56 ? 'scheduled' : r < 0.8 ? 'idle' : r < 0.92 ? 'unhealthy' : 'paused';
+      const provider = this.pick(providers);
+      const memKb = this.rint(0, 60);
+      const a = {
+        id: 'AGT-' + (idn++), name, type,
+        provider, model: this.pick(this.modelsFor(provider)), region: this.pick(regions), status,
+        harness: { scaffold: this.pick(scaffolds), sandbox: this.pick(sandboxes) },
+        memory: this.newMemory(type, memKb, this.rint(60, 82000)),
+        task: this.pickTask(type),
+        progress: status === 'active' ? this.rint(5, 88) : 0,
+        elapsed: status === 'active' ? this.rint(20, 420) : 0,
+        nextRun: status === 'scheduled' ? this.rint(30, 900) : 0,
+        idleFor: status === 'idle' ? this.rint(90, 2400) : 0,
+        error: status === 'unhealthy' ? this.pickError() : '',
+        tasksDone: this.rint(8, 940), errRate: +(Math.random() * 4.8).toFixed(1),
+        tokens: this.rint(50, 940), latency: this.rint(140, 1050), cpu: this.rint(8, 78), uptime: this.rint(1, 96),
+        claudeMd: this.claudeTemplate(type), tools: this.profileTools(type),
+        scheduleSummary: status === 'scheduled' ? this.pick(['every 15 minutes', 'every 30 minutes', 'every 1 hour', 'every 6 hours', 'every 1 day', 'cron · 0 9 * * *']) : null,
+        log: []
+      };
+      a.log = this.seedLog(a);
+      out.push(a);
+    }
+    return out;
+  }
+
+  seedLog(a) {
+    const now = this.nowStr(); const out = [];
+    const n = 4 + Math.floor(Math.random() * 4);
+    for (let i = 0; i < n; i++) out.push({ t: now, lvl: 'info', m: this.streamLine(a.type) });
+    if (a.status === 'active') out.push({ t: now, lvl: 'info', m: '▸ ' + a.task });
+    if (a.status === 'unhealthy') out.push({ t: now, lvl: 'err', m: '✕ ' + a.error });
+    return out;
+  }
+
+  tick() {
+    if (this.props.liveUpdates === false) { this.setState({ clock: this.nowStr() }); return; }
+    const now = this.nowStr(); const newFeed = []; const acc = this.props.accent || '#4cd07d';
+    const push = (a, line) => { a.log = [...a.log.slice(-39), line]; };
+    const agents = this.state.agents.map(orig => {
+      const a = { ...orig };
+      if (a.memory) {
+        a.memory = { ...a.memory, updatedAgo: a.memory.updatedAgo + 1 };
+        if (a.status === 'active' && Math.random() < 0.035) {
+          a.memory = { ...a.memory, sizeKb: a.memory.sizeKb + this.rint(1, 3), updatedAgo: 0, content: a.memory.content || this.memorySnippet(a.type), version: (a.memory.version || 0) + 1 };
+          push(a, { t: now, lvl: 'info', m: '💾 memory checkpoint saved (' + a.memory.sizeKb + 'kb)' });
+        }
+      }
+      if (a.status === 'active') {
+        a.elapsed++;
+        a.progress = Math.min(100, a.progress + (3 + Math.random() * 7));
+        a.cpu = Math.round(this.clamp(a.cpu + (Math.random() * 16 - 8), 4, 98));
+        a.latency = Math.round(this.clamp(a.latency + (Math.random() * 70 - 35), 120, 1700));
+        if (Math.random() < 0.55) push(a, { t: now, lvl: 'info', m: this.streamLine(a.type) });
+        if (a.progress >= 100) {
+          a.tasksDone++; a.tokens += this.rint(8, 44);
+          push(a, { t: now, lvl: 'ok', m: '✓ complete · ' + a.task });
+          newFeed.push({ t: now, name: a.name, c: acc, m: 'completed · ' + a.task, lvl: 'ok' });
+          if (Math.random() < 0.34) { a.task = this.pickTask(a.type); a.progress = 0; a.elapsed = 0; push(a, { t: now, lvl: 'info', m: '▸ started · ' + a.task }); }
+          else { a.status = 'idle'; a.idleFor = 0; a.task = this.pickTask(a.type); }
+        } else if (Math.random() < 0.012) {
+          a.status = 'unhealthy'; a.error = this.pickError();
+          push(a, { t: now, lvl: 'err', m: '✕ ' + a.error });
+          newFeed.push({ t: now, name: a.name, c: '#f25a4e', m: 'error · ' + a.error, lvl: 'err' });
+        }
+      } else if (a.status === 'scheduled') {
+        a.nextRun--;
+        if (a.nextRun <= 0) {
+          a.status = 'active'; a.progress = 0; a.elapsed = 0; a.task = this.pickTask(a.type);
+          push(a, { t: now, lvl: 'info', m: '⏱ schedule fired · ' + a.task });
+          newFeed.push({ t: now, name: a.name, c: '#58b6e6', m: 'schedule fired · ' + a.task, lvl: 'info' });
+        }
+      } else if (a.status === 'idle') {
+        a.idleFor++;
+        if (Math.random() < 0.028) {
+          a.status = 'active'; a.progress = 0; a.elapsed = 0; a.task = this.pickTask(a.type);
+          push(a, { t: now, lvl: 'info', m: '▸ invoked · ' + a.task });
+          newFeed.push({ t: now, name: a.name, c: acc, m: 'invoked · ' + a.task, lvl: 'info' });
+        }
+      } else if (a.status === 'unhealthy') {
+        if (Math.random() < 0.11) {
+          a.status = 'idle'; a.idleFor = 0; a.error = '';
+          push(a, { t: now, lvl: 'ok', m: 'recovered · agent reset' });
+          newFeed.push({ t: now, name: a.name, c: '#707782', m: 'recovered', lvl: 'info' });
+        } else if (Math.random() < 0.3) push(a, { t: now, lvl: 'err', m: 'retry failed · ' + a.error });
+      }
+      return a;
+    });
+    this.setState(s => ({ agents, clock: now, feed: [...newFeed, ...s.feed].slice(0, 60) }));
+  }
+
+  applyAction(ids, act) {
+    const now = this.nowStr(); const set = new Set(ids); const newFeed = []; const acc = this.props.accent || '#4cd07d';
+    const push = (a, line) => { a.log = [...a.log.slice(-39), line]; };
+    const agents = this.state.agents.map(orig => {
+      if (!set.has(orig.id)) return orig; const a = { ...orig };
+      if (act === 'wake') { a.status = 'active'; a.progress = 0; a.elapsed = 0; a.task = this.pickTask(a.type); push(a, { t: now, lvl: 'info', m: '▸ manual wake · ' + a.task }); newFeed.push({ t: now, name: a.name, c: acc, m: 'manual wake', lvl: 'info' }); }
+      else if (act === 'pause') { a.status = 'paused'; push(a, { t: now, lvl: 'warn', m: '‖ paused by operator' }); newFeed.push({ t: now, name: a.name, c: '#e6b53d', m: 'paused', lvl: 'warn' }); }
+      else if (act === 'restart') { a.status = 'active'; a.progress = 0; a.elapsed = 0; a.error = ''; a.task = this.pickTask(a.type); push(a, { t: now, lvl: 'info', m: '↻ restarted · ' + a.task }); newFeed.push({ t: now, name: a.name, c: '#58b6e6', m: 'restarted', lvl: 'info' }); }
+      else if (act === 'stop') { a.status = 'idle'; a.idleFor = 0; push(a, { t: now, lvl: 'info', m: '■ stopped → idle' }); newFeed.push({ t: now, name: a.name, c: '#707782', m: 'stopped', lvl: 'info' }); }
+      else if (act === 'kill') { a.status = 'unhealthy'; a.error = 'terminated by operator'; push(a, { t: now, lvl: 'err', m: '✕ killed by operator' }); newFeed.push({ t: now, name: a.name, c: '#f25a4e', m: 'killed', lvl: 'err' }); }
+      return a;
+    });
+    this.setState(s => ({ agents, feed: [...newFeed, ...s.feed].slice(0, 60) }));
+  }
+
+  toolCatalog() { return [['bash', 'bash'], ['file_edit', 'file edit'], ['code_search', 'code search'], ['git', 'git'], ['python', 'python'], ['web_search', 'web search'], ['browser', 'browser'], ['http', 'http'], ['sql', 'sql'], ['kb', 'knowledge base'], ['email', 'email'], ['slack', 'slack']]; }
+  providerCatalog() {
+    return [
+      { key: 'anthropic', label: 'Anthropic', models: ['claude-opus-4.6', 'claude-sonnet-4.6', 'claude-haiku-4.6'] },
+      { key: 'openai', label: 'OpenAI', models: ['gpt-5.1', 'gpt-5.1-mini', 'gpt-4.1'] },
+      { key: 'google', label: 'Google', models: ['gemini-2.5-pro', 'gemini-2.5-flash'] },
+      { key: 'openrouter', label: 'OpenRouter', models: ['openrouter/auto', 'llama-3.3-70b', 'deepseek-v3'] },
+      { key: 'minimax', label: 'MiniMax', models: ['minimax-m2', 'minimax-text-01'] },
+      { key: 'selfhosted', label: 'Self-hosted', models: ['llama-3.1-70b · vLLM', 'mistral-large · vLLM', 'qwen2.5-72b · Ollama'] }
+    ];
+  }
+  modelsFor(key) { const p = this.providerCatalog().find(p => p.key === key); return p ? p.models : []; }
+  providerColorMap() { return { anthropic: '#d97757', openai: '#74aa9c', google: '#8ab4f8', openrouter: '#b08cf0', minimax: '#e6b53d', selfhosted: '#9aa0a8' }; }
+  scaffoldCatalog() { return [['claude-code', 'Claude Code', 'agentic coding scaffold'], ['custom-loop', 'Custom Loop', 'bespoke plan-act-reflect'], ['cursor-agent', 'Cursor-style', 'IDE-embedded agent'], ['assistants-api', 'Assistants Runtime', 'provider-managed threads']]; }
+  sandboxCatalog() { return [['container', 'Container', 'Docker, ephemeral'], ['microvm', 'MicroVM', 'Firecracker, isolated'], ['local-shell', 'Local Shell', 'host process']]; }
+  memorySnippet(type) {
+    const M = {
+      coding: ['repo uses pnpm, not npm', 'CI requires signed commits', 'staging creds live in vault/staging', 'prefers small PRs, under 200 lines'],
+      research: ['user wants APA citations', 'exclude paywalled sources', 'prior brief: competitor pricing Q1', 'flag anything post-2025 as recent'],
+      support: ['VIP tier escalates to #tier2', 'refund policy: 14 days, no questions', 'known bug: SSO timeout on Safari']
+    };
+    return (M[type] || ['general notes']).join('\n');
+  }
+  newMemory(type, kb, ago) { return { sizeKb: kb, updatedAgo: ago, content: kb > 0 ? this.memorySnippet(type) : '', version: kb > 0 ? 1 : 0 }; }
+  fmtAgo(s) { if (s < 60) return s + 's ago'; if (s < 3600) return Math.floor(s / 60) + 'm ago'; if (s < 86400) return Math.floor(s / 3600) + 'h ago'; return Math.floor(s / 86400) + 'd ago'; }
+  profileTools(type) { const d = { coding: ['bash', 'file_edit', 'code_search', 'git', 'python'], research: ['web_search', 'browser', 'http', 'python'], support: ['kb', 'email', 'slack', 'sql'] }[type] || []; const m = {}; d.forEach(k => m[k] = true); return m; }
+  claudeTemplate(type) {
+    return {
+      coding: '# Coding Agent\n\nYou are an autonomous software engineer operating in the fleet.\n\n## Responsibilities\n- Review pull requests and propose concrete fixes\n- Run the test suite and triage failures\n- Keep dependencies and migrations current\n\n## Guardrails\n- Never force-push to protected branches\n- Open a PR for any change over 20 lines\n- Stop and escalate on CI you cannot resolve',
+      research: '# Research Agent\n\nYou gather, synthesize, and fact-check information for the team.\n\n## Responsibilities\n- Collect and dedupe sources on a topic\n- Extract claims with citations\n- Produce concise, sourced briefs\n\n## Guardrails\n- Cite every non-obvious claim\n- Flag low-confidence findings\n- Never fabricate sources or quotes',
+      support: '# Support Agent\n\nYou triage and resolve inbound customer tickets.\n\n## Responsibilities\n- Classify and route tickets by intent\n- Draft replies with a confidence score\n- Escalate anything outside policy\n\n## Guardrails\n- Never share PII across tickets\n- Defer refunds over $100 to a human\n- Match the customer tone, stay concise'
+    }[type] || '# Agent\n\nDescribe the agent objective and guardrails here.';
+  }
+  profilePreset(type) { return { claudeMd: this.claudeTemplate(type), tools: this.profileTools(type) }; }
+  setProfile(type) { this.setState(s => { const p = this.profilePreset(type); return { draft: { ...s.draft, type, claudeMd: p.claudeMd, tools: p.tools } }; }); }
+  toggleTool(key) { this.setState(s => { const tools = { ...s.draft.tools }; tools[key] = !tools[key]; return { draft: { ...s.draft, tools } }; }); }
+  setProvider(key) { const models = this.modelsFor(key); this.setState(s => ({ draft: { ...s.draft, provider: key, model: models[0] } })); }
+  triggerDraftImport() {
+    const inp = document.createElement('input'); inp.type = 'file'; inp.accept = '.txt,.md,.json';
+    inp.onchange = () => { const f = inp.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => this.dset('importedMemory', String(r.result || '')); r.readAsText(f); };
+    inp.click();
+  }
+  exportMemory(id) {
+    const a = this.state.agents.find(x => x.id === id); if (!a) return;
+    const blob = new Blob([a.memory.content || ''], { type: 'text/plain' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a'); link.href = url; link.download = a.name + '.memory.txt'; link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+    const now = this.nowStr();
+    this.setState(s => ({ agents: s.agents.map(x => x.id === id ? { ...x, log: [...x.log.slice(-39), { t: now, lvl: 'info', m: '⇩ memory exported (' + x.memory.sizeKb + 'kb)' }] } : x) }));
+  }
+  triggerImportMemory(id) {
+    const inp = document.createElement('input'); inp.type = 'file'; inp.accept = '.txt,.md,.json';
+    inp.onchange = () => { const f = inp.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => this.applyImportMemory(id, String(r.result || '')); r.readAsText(f); };
+    inp.click();
+  }
+  applyImportMemory(id, text) {
+    const now = this.nowStr(); const kb = Math.max(1, Math.round(text.length / 50));
+    this.setState(s => ({ agents: s.agents.map(x => x.id === id ? { ...x, memory: { sizeKb: kb, updatedAgo: 0, content: text, version: (x.memory.version || 0) + 1 }, log: [...x.log.slice(-39), { t: now, lvl: 'ok', m: '⇧ memory imported (' + kb + 'kb)' }] } : x) }));
+  }
+  clearMemory(id) {
+    const now = this.nowStr();
+    this.setState(s => ({ agents: s.agents.map(x => x.id === id ? { ...x, memory: { sizeKb: 0, updatedAgo: 0, content: '', version: (x.memory.version || 0) + 1 }, log: [...x.log.slice(-39), { t: now, lvl: 'warn', m: '⊘ memory cleared' }] } : x) }));
+  }
+  openHandoff(id) { this.setState(s => ({ handoffFor: s.handoffFor === id ? null : id })); }
+  closeHandoff() { this.setState({ handoffFor: null }); }
+  doHandoff(toId) {
+    const fromId = this.state.handoffFor; if (!fromId || !toId || fromId === toId) { this.setState({ handoffFor: null }); return; }
+    const now = this.nowStr(); const from = this.state.agents.find(a => a.id === fromId); const to = this.state.agents.find(a => a.id === toId); if (!from || !to) return;
+    const mem = from.memory; const acc = this.props.accent || '#4cd07d';
+    this.setState(s => ({
+      agents: s.agents.map(x => {
+        if (x.id === fromId) return { ...x, memory: { sizeKb: 0, updatedAgo: 0, content: '', version: (x.memory.version || 0) + 1 }, log: [...x.log.slice(-39), { t: now, lvl: 'warn', m: '⇄ memory handed off → ' + to.name }] };
+        if (x.id === toId) return { ...x, memory: { sizeKb: mem.sizeKb, updatedAgo: 0, content: mem.content, version: (x.memory.version || 0) + 1 }, log: [...x.log.slice(-39), { t: now, lvl: 'ok', m: '⇄ memory received ← ' + from.name }] };
+        return x;
+      }),
+      feed: [{ t: now, name: to.name, c: acc, m: 'memory handoff from ' + from.name, lvl: 'info' }, ...s.feed].slice(0, 60),
+      handoffFor: null
+    }));
+  }
+  cronEstimate(cron) { const p = (cron || '').trim().split(/\s+/); const m = /^\*\/(\d+)$/.exec(p[0] || ''); if (m) return Math.max(60, +m[1] * 60); if (p[0] && p[0] !== '*' && p[1] === '*') return 3600; if (p[1] && p[1] !== '*' && (p[2] === '*' || !p[2])) return 6 * 3600; return 900; }
+  scheduleSummaryOf(d) { if (d.schedMode === 'cron') return 'cron · ' + ((d.cron || '').trim() || '* * * * *'); const u = { minutes: 'minute', hours: 'hour', days: 'day' }[d.unit] || 'minute'; const n = +d.every || 1; return 'every ' + n + ' ' + u + (n !== 1 ? 's' : ''); }
+  defaultDraft() {
+    const now = new Date(); const pad = n => String(n).padStart(2, '0');
+    const preset = this.profilePreset('coding');
+    return { name: '', type: 'coding', trigger: 'ondemand', task: '', count: 1, region: 'us-east-1',
+      provider: 'anthropic', model: 'claude-sonnet-4.6', scaffold: 'claude-code', sandbox: 'container',
+      memorySource: 'fresh', memoryCloneFrom: '', importedMemory: '',
+      schedMode: 'interval', every: 15, unit: 'minutes', startDate: now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate()), startTime: pad(now.getHours()) + ':' + pad(now.getMinutes()), cron: '*/15 * * * *',
+      claudeMd: preset.claudeMd, tools: preset.tools };
+  }
+  dset(field, val) { this.setState(s => ({ draft: { ...s.draft, [field]: val } })); }
+  fmtInterval(min) { if (min < 60) return min + 'm'; if (min < 1440) return (min / 60) + 'h'; return (min / 1440) + 'd'; }
+  pickTaskStable(type) { return { coding: 'Reviewing PR #4821', research: 'Synthesizing 14 sources', support: 'Triaging ticket #88213' }[type]; }
+
+  spawnAgents() {
+    const A = this.state, d = A.draft, now = this.nowStr(), acc = this.props.accent || '#4cd07d';
+    const fallback = { coding: 'code-agent', research: 'research-agent', support: 'support-agent' };
+    const base = d.name.trim() || fallback[d.type];
+    const count = Math.max(1, Math.min(8, (d.count | 0) || 1));
+    const status = d.trigger === 'continuous' ? 'active' : d.trigger === 'scheduled' ? 'scheduled' : 'idle';
+    const summary = this.scheduleSummaryOf(d);
+    const calcNext = () => {
+      if (status !== 'scheduled') return 0;
+      if (d.schedMode === 'cron') return this.cronEstimate(d.cron);
+      const unitSec = { minutes: 60, hours: 3600, days: 86400 }[d.unit] || 60;
+      const period = Math.max(1, (+d.every || 1)) * unitSec;
+      const startTs = Date.parse((d.startDate || '') + 'T' + (d.startTime || '00:00'));
+      return (startTs && startTs > Date.now()) ? Math.round((startTs - Date.now()) / 1000) : period;
+    };
+    const toolCount = Object.values(d.tools).filter(Boolean).length;
+    let maxId = 0; A.agents.forEach(a => { const n = +a.id.split('-')[1]; if (n > maxId) maxId = n; });
+    let memory, memNote;
+    if (d.memorySource === 'clone' && d.memoryCloneFrom) {
+      const src = A.agents.find(x => x.id === d.memoryCloneFrom);
+      memory = src ? { sizeKb: src.memory.sizeKb, updatedAgo: 0, content: src.memory.content, version: 1 } : this.newMemory(d.type, 0, 0);
+      memNote = src ? ('⇄ memory cloned from ' + src.name) : null;
+    } else if (d.memorySource === 'import' && d.importedMemory) {
+      const kb = Math.max(1, Math.round(d.importedMemory.length / 50));
+      memory = { sizeKb: kb, updatedAgo: 0, content: d.importedMemory, version: 1 };
+      memNote = '⇧ memory imported (' + kb + 'kb)';
+    } else {
+      memory = { sizeKb: 0, updatedAgo: 0, content: '', version: 0 };
+      memNote = null;
+    }
+    const newOnes = [], newFeed = [];
+    for (let i = 0; i < count; i++) {
+      const name = count > 1 ? base + '-' + String(i + 1).padStart(2, '0') : base;
+      const task = d.task.trim() || this.pickTask(d.type);
+      const log = [
+        { t: now, lvl: 'ok', m: '⊕ spawned by operator · ' + toolCount + ' tools' },
+        { t: now, lvl: 'info', m: d.provider + ' · ' + d.model + ' · ' + d.region },
+        { t: now, lvl: 'info', m: d.scaffold + ' scaffold · ' + d.sandbox + ' sandbox' }
+      ];
+      if (memNote) log.push({ t: now, lvl: 'info', m: memNote });
+      log.push({ t: now, lvl: 'info', m: status === 'active' ? ('▸ ' + task) : status === 'scheduled' ? ('⏱ scheduled · ' + summary) : '○ idle · awaiting trigger' });
+      newOnes.push({
+        id: 'AGT-' + (++maxId), name, type: d.type, provider: d.provider, model: d.model, region: d.region, status, task,
+        harness: { scaffold: d.scaffold, sandbox: d.sandbox }, memory: i === 0 ? memory : { ...memory },
+        progress: status === 'active' ? 2 : 0, elapsed: 0, nextRun: calcNext(),
+        idleFor: 0, error: '', tasksDone: 0, errRate: 0, tokens: 0, latency: this.rint(140, 400), cpu: status === 'active' ? this.rint(10, 40) : 2, uptime: 0,
+        claudeMd: d.claudeMd, tools: { ...d.tools }, scheduleSummary: status === 'scheduled' ? summary : null,
+        log
+      });
+      newFeed.push({ t: now, name, c: acc, m: 'spawned · ' + d.provider + ' · ' + d.model, lvl: 'ok' });
+    }
+    this.setState(s => ({ agents: [...newOnes, ...s.agents], feed: [...newFeed, ...s.feed].slice(0, 60), showSpawn: false, focusedId: newOnes[0].id, draft: this.defaultDraft() }));
+  }
+
+  renderVals() {
+    const A = this.state;
+    const accent = this.props.accent || '#4cd07d';
+    const compact = this.props.density === 'compact';
+    const liveOn = this.props.liveUpdates !== false;
+    const SM = { active: { c: accent, l: 'ACTIVE' }, scheduled: { c: '#58b6e6', l: 'SCHEDULED' }, idle: { c: '#707782', l: 'IDLE' }, unhealthy: { c: '#f25a4e', l: 'UNHEALTHY' }, paused: { c: '#e6b53d', l: 'PAUSED' } };
+    const TC = { coding: '#8aa0ff', research: '#b08cf0', support: '#e6b53d' };
+    const TB = { coding: 'rgba(138,160,255,0.1)', research: 'rgba(176,140,240,0.1)', support: 'rgba(230,181,61,0.1)' };
+    const PC = this.providerColorMap();
+    const PL = Object.fromEntries(this.providerCatalog().map(p => [p.key, p.label]));
+    const SCL = Object.fromEntries(this.scaffoldCatalog().map(s => [s[0], s[1]]));
+    const SBL = Object.fromEntries(this.sandboxCatalog().map(s => [s[0], s[1]]));
+
+    const counts = { total: A.agents.length, active: 0, scheduled: 0, idle: 0, unhealthy: 0, paused: 0 };
+    A.agents.forEach(a => counts[a.status]++);
+    const typeCounts = { coding: 0, research: 0, support: 0 };
+    A.agents.forEach(a => typeCounts[a.type]++);
+
+    const q = A.query.trim().toLowerCase();
+    const visible = A.agents.filter(a => {
+      if (A.statusFilter !== 'all' && a.status !== A.statusFilter) return false;
+      if (A.typeFilter !== 'all' && a.type !== A.typeFilter) return false;
+      if (q && !((a.name + ' ' + a.type + ' ' + a.model + ' ' + a.task + ' ' + a.id).toLowerCase().includes(q)) ) return false;
+      return true;
+    });
+
+    const sel = A.selected;
+    const lvlColor = lvl => lvl === 'ok' ? accent : lvl === 'err' ? '#f25a4e' : lvl === 'warn' ? '#e6b53d' : '#7e858f';
+
+    const enrich = a => {
+      const m = SM[a.status]; let stateLine, stateColor = '#9aa0a8', hasProgress = false, progressW = '0%';
+      if (a.status === 'active') { stateLine = '▸ ' + a.task + ' · ' + this.fmt(a.elapsed); hasProgress = true; progressW = Math.round(a.progress) + '%'; stateColor = '#cfd3d8'; }
+      else if (a.status === 'scheduled') { stateLine = '⏱ next run in ' + this.fmt(a.nextRun); stateColor = '#8aabbd'; }
+      else if (a.status === 'idle') { stateLine = '○ idle ' + this.fmtShort(a.idleFor) + ' · awaiting trigger'; stateColor = '#7e858f'; }
+      else if (a.status === 'unhealthy') { stateLine = '✕ ' + a.error; stateColor = '#f0857c'; }
+      else { stateLine = '‖ paused · ' + a.task; stateColor = '#c7a94e'; }
+      const selected = !!sel[a.id], focused = A.focusedId === a.id;
+      return {
+        id: a.id, name: a.name, type: a.type, model: a.model,
+        providerColor: PC[a.provider] || '#7e858f',
+        statusColor: m.c, statusLabel: m.l, typeColor: TC[a.type], typeBg: TB[a.type],
+        stateLine, stateColor, hasProgress, progressW,
+        selected, focused, barOpacity: selected || focused ? '1' : '0.55',
+        dotAnim: a.status === 'active' ? 'breathe 1.7s ease-in-out infinite' : (a.status === 'unhealthy' ? 'blink 1s step-end infinite' : 'none'),
+        cardBg: selected ? 'rgba(76,208,125,0.055)' : (focused ? '#181b20' : '#15171b'),
+        cardBorder: selected ? accent : (focused ? '#3a4048' : '#22262d'),
+        checkBg: selected ? accent : 'transparent', checkBorder: selected ? accent : '#3a3e45',
+        m1: a.tasksDone + ' done', m2: a.errRate.toFixed(1), m2c: a.errRate > 3 ? '#f25a4e' : (a.errRate > 1.5 ? '#e6b53d' : '#5f656e'), m3: a.latency + 'ms',
+        onFocus: () => this.setState({ focusedId: a.id }),
+        onToggle: (e) => { e.stopPropagation(); this.setState(s => { const n = { ...s.selected }; if (n[a.id]) delete n[a.id]; else n[a.id] = true; return { selected: n }; }); }
+      };
+    };
+    const visibleAgents = visible.map(enrich);
+    const selIds = Object.keys(sel).filter(k => sel[k]);
+    const selectedCount = selIds.length;
+
+    const statusFilters = [
+      { key: 'active', label: 'Active', color: accent, count: counts.active },
+      { key: 'scheduled', label: 'Scheduled', color: '#58b6e6', count: counts.scheduled },
+      { key: 'idle', label: 'Idle', color: '#707782', count: counts.idle },
+      { key: 'unhealthy', label: 'Unhealthy', color: '#f25a4e', count: counts.unhealthy },
+      { key: 'paused', label: 'Paused', color: '#e6b53d', count: counts.paused }
+    ].map(r => ({ ...r, rowBg: A.statusFilter === r.key ? 'rgba(255,255,255,0.05)' : 'transparent', dotShadow: '0 0 6px ' + r.color, countColor: r.key === 'unhealthy' && r.count > 0 ? '#f25a4e' : '#9aa0a8', weight: A.statusFilter === r.key ? '700' : '400', onClick: () => this.setState(s => ({ statusFilter: s.statusFilter === r.key ? 'all' : r.key })) }));
+
+    const typeFilters = ['coding', 'research', 'support'].map(k => ({ key: k, label: k, color: TC[k], count: typeCounts[k], chipBg: A.typeFilter === k ? 'rgba(255,255,255,0.06)' : 'transparent', chipBorder: A.typeFilter === k ? TC[k] : '#22262d', onClick: () => this.setState(s => ({ typeFilter: s.typeFilter === k ? 'all' : k })) }));
+
+    const tot = Math.max(1, counts.total);
+    const healthSegs = [
+      { c: accent, w: (counts.active / tot * 100) + '%' },
+      { c: '#58b6e6', w: (counts.scheduled / tot * 100) + '%' },
+      { c: '#707782', w: (counts.idle / tot * 100) + '%' },
+      { c: '#e6b53d', w: (counts.paused / tot * 100) + '%' },
+      { c: '#f25a4e', w: (counts.unhealthy / tot * 100) + '%' }
+    ];
+
+    const tasksToday = A.agents.reduce((s, a) => s + a.tasksDone, 0);
+    const avgLat = Math.round(A.agents.reduce((s, a) => s + a.latency, 0) / tot);
+    const tokMin = (A.agents.reduce((s, a) => s + a.tokens, 0) / 10).toFixed(0);
+    const succ = (100 - A.agents.reduce((s, a) => s + a.errRate, 0) / tot).toFixed(1);
+    const stats = [
+      { label: 'tasks completed', value: tasksToday.toLocaleString() },
+      { label: 'avg latency', value: avgLat + 'ms' },
+      { label: 'tokens / min', value: tokMin + 'k' },
+      { label: 'success rate', value: succ + '%' }
+    ];
+
+    const fa = A.agents.find(a => a.id === A.focusedId);
+    let focused = null;
+    if (fa) {
+      const m = SM[fa.status];
+      const actDef = [
+        { act: 'wake', icon: '▸', label: 'WAKE', color: accent },
+        { act: 'pause', icon: '‖', label: 'PAUSE', color: '#e6b53d' },
+        { act: 'restart', icon: '↻', label: 'RESTART', color: '#58b6e6' },
+        { act: 'stop', icon: '■', label: 'STOP', color: '#9aa0a8' },
+        { act: 'kill', icon: '✕', label: 'KILL', color: '#f25a4e' }
+      ];
+      const handoffTargets = A.agents.filter(x => x.id !== fa.id).map(x => ({ id: x.id, name: x.name, onClick: () => this.doHandoff(x.id) }));
+      focused = {
+        id: fa.id, name: fa.name, type: fa.type, model: fa.model, region: fa.region, task: fa.task,
+        providerLabel: PL[fa.provider] || fa.provider, providerColor: PC[fa.provider] || '#7e858f',
+        harnessLine: (SCL[fa.harness.scaffold] || fa.harness.scaffold) + ' · ' + (SBL[fa.harness.sandbox] || fa.harness.sandbox),
+        memory: {
+          sizeKb: fa.memory.sizeKb, updatedLabel: fa.memory.sizeKb > 0 ? this.fmtAgo(fa.memory.updatedAgo) : '—',
+          content: fa.memory.content || '(empty — no memory saved yet)', hasContent: !!fa.memory.content,
+          onExport: () => this.exportMemory(fa.id), onImport: () => this.triggerImportMemory(fa.id), onClear: () => this.clearMemory(fa.id), onHandoff: () => this.openHandoff(fa.id)
+        },
+        handoffOpen: A.handoffFor === fa.id, handoffTargets,
+        statusColor: m.c, statusLabel: m.l, typeColor: TC[fa.type],
+        hasProgress: fa.status === 'active', progressW: Math.round(fa.progress) + '%',
+        dotAnim: fa.status === 'active' ? 'breathe 1.7s ease-in-out infinite' : (fa.status === 'unhealthy' ? 'blink 1s step-end infinite' : 'none'),
+        metrics: [
+          { k: 'STATUS', v: m.l, c: m.c },
+          { k: 'ELAPSED', v: fa.status === 'active' ? this.fmt(fa.elapsed) : fa.status === 'scheduled' ? 'in ' + this.fmt(fa.nextRun) : fa.status === 'idle' ? this.fmtShort(fa.idleFor) : '—', c: '#e6e8ea' },
+          { k: 'TASKS DONE', v: fa.tasksDone.toLocaleString(), c: '#e6e8ea' },
+          { k: 'ERR RATE', v: fa.errRate.toFixed(1) + '%', c: fa.errRate > 3 ? '#f25a4e' : '#e6e8ea' },
+          { k: 'LATENCY', v: fa.latency + 'ms', c: '#e6e8ea' },
+          { k: 'CPU', v: fa.cpu + '%', c: fa.cpu > 85 ? '#e6b53d' : '#e6e8ea' },
+          { k: 'TOKENS', v: fa.tokens + 'k', c: '#e6e8ea' },
+          { k: 'UPTIME', v: fa.uptime + 'h', c: '#e6e8ea' }
+        ],
+        logRev: [...fa.log].reverse().map(l => ({ t: l.t, m: l.m, c: lvlColor(l.lvl) })),
+        claudeMd: fa.claudeMd || '', scheduleSummary: fa.status === 'scheduled' ? (fa.scheduleSummary || 'on schedule') : null,
+        toolsList: this.toolCatalog().filter(([k]) => fa.tools && fa.tools[k]).map(([k, label]) => ({ label })),
+        toolCount: fa.tools ? Object.values(fa.tools).filter(Boolean).length : 0,
+        actions: actDef.map(d => ({ icon: d.icon, label: d.label, color: d.color, onClick: () => this.applyAction([fa.id], d.act) }))
+      };
+    }
+
+    const tiles = [
+      { label: 'ACTIVE NOW', value: counts.active, c: accent },
+      { label: 'DONE 24H', value: tasksToday.toLocaleString(), c: '#e6e8ea' },
+      { label: 'UNHEALTHY', value: counts.unhealthy, c: counts.unhealthy > 0 ? '#f25a4e' : '#5f656e' }
+    ];
+
+    const bulkButtons = [
+      { act: 'wake', icon: '▸', label: 'Wake', color: accent },
+      { act: 'pause', icon: '‖', label: 'Pause', color: '#e6b53d' },
+      { act: 'restart', icon: '↻', label: 'Restart', color: '#58b6e6' },
+      { act: 'stop', icon: '■', label: 'Stop', color: '#9aa0a8' }
+    ].map(b => ({ ...b, onClick: () => this.applyAction(selIds, b.act) }));
+
+    // ---- spawn draft ----
+    const d = A.draft;
+    const baseNames = { coding: 'code-agent', research: 'research-agent', support: 'support-agent' };
+    const dTypeOpts = ['coding', 'research', 'support'].map(k => ({ label: k, optBg: d.type === k ? '#22262d' : 'transparent', optColor: d.type === k ? TC[k] : '#9aa0a8', onClick: () => this.setProfile(k) }));
+    const dModelOpts = ['opus-4.6', 'sonnet-4.6', 'haiku-4.6'].map(k => ({ label: k, optBg: d.model === k ? '#22262d' : 'transparent', optColor: d.model === k ? '#e6e8ea' : '#9aa0a8', onClick: () => this.dset('model', k) }));
+    const dTrigOpts = [
+      { key: 'continuous', icon: '▸', title: 'Continuous', desc: 'runs now, always on' },
+      { key: 'scheduled', icon: '⏱', title: 'Scheduled', desc: 'runs on a timer' },
+      { key: 'ondemand', icon: '○', title: 'On-demand', desc: 'sleeps until invoked' }
+    ].map(t => ({ ...t, cardBorder: d.trigger === t.key ? accent : '#24272d', cardBg: d.trigger === t.key ? 'rgba(76,208,125,0.06)' : '#13151a', iconColor: d.trigger === t.key ? accent : '#7e858f', onClick: () => this.dset('trigger', t.key) }));
+    const schedSummary = this.scheduleSummaryOf(d);
+    const schedModeOpts = [['interval', 'Interval'], ['cron', 'Cron']].map(([k, l]) => ({ label: l, optBg: d.schedMode === k ? '#22262d' : 'transparent', optColor: d.schedMode === k ? '#e6e8ea' : '#9aa0a8', onClick: () => this.dset('schedMode', k) }));
+    const unitOpts = [['minutes', 'min'], ['hours', 'hr'], ['days', 'day']].map(([k, l]) => ({ label: l, optBg: d.unit === k ? '#22262d' : 'transparent', optColor: d.unit === k ? '#e6e8ea' : '#9aa0a8', onClick: () => this.dset('unit', k) }));
+    const cronPresets = [['every 15m', '*/15 * * * *'], ['hourly', '0 * * * *'], ['daily 9am', '0 9 * * *'], ['weekdays 8am', '0 8 * * 1-5']].map(([l, c]) => ({ label: l, chipBorder: (d.cron || '').trim() === c ? '#58b6e6' : '#24272d', chipBg: (d.cron || '').trim() === c ? 'rgba(88,182,230,0.12)' : 'transparent', chipColor: (d.cron || '').trim() === c ? '#8fcdef' : '#9aa0a8', onClick: () => this.dset('cron', c) }));
+    const toolGrid = this.toolCatalog().map(([key, label]) => { const on = !!d.tools[key]; return { label, on, boxBg: on ? accent : 'transparent', boxBorder: on ? accent : '#3a3e45', chipBorder: on ? 'rgba(76,208,125,0.4)' : '#22262d', chipBg: on ? 'rgba(76,208,125,0.06)' : '#0c0d0f', textColor: on ? '#e6e8ea' : '#9aa0a8', onClick: () => this.toggleTool(key) }; });
+    const toolCount = Object.values(d.tools).filter(Boolean).length;
+    const claudeLines = (d.claudeMd || '').split('\n').length;
+    const providerOpts = this.providerCatalog().map(p => ({ key: p.key, label: p.label, optBg: d.provider === p.key ? '#22262d' : 'transparent', optColor: d.provider === p.key ? PC[p.key] : '#9aa0a8', onClick: () => this.setProvider(p.key) }));
+    const modelOpts = this.modelsFor(d.provider).map(m => ({ label: m, chipBorder: d.model === m ? '#58b6e6' : '#24272d', chipBg: d.model === m ? 'rgba(88,182,230,0.12)' : 'transparent', chipColor: d.model === m ? '#8fcdef' : '#9aa0a8', onClick: () => this.dset('model', m) }));
+    const scaffoldOpts = this.scaffoldCatalog().map(([k, label, desc]) => ({ key: k, label, desc, cardBorder: d.scaffold === k ? accent : '#24272d', cardBg: d.scaffold === k ? 'rgba(76,208,125,0.06)' : '#13151a', onClick: () => this.dset('scaffold', k) }));
+    const sandboxOpts = this.sandboxCatalog().map(([k, label, desc]) => ({ key: k, label, desc, cardBorder: d.sandbox === k ? '#58b6e6' : '#24272d', cardBg: d.sandbox === k ? 'rgba(88,182,230,0.08)' : '#13151a', onClick: () => this.dset('sandbox', k) }));
+    const memSourceOpts = [['fresh', 'Start fresh', 'empty scratchpad'], ['clone', 'Clone from agent', 'copy an existing memory'], ['import', 'Import file', 'upload a memory file']].map(([k, label, desc]) => ({ key: k, label, desc, cardBorder: d.memorySource === k ? accent : '#24272d', cardBg: d.memorySource === k ? 'rgba(76,208,125,0.06)' : '#13151a', onClick: () => this.dset('memorySource', k) }));
+    const cloneFromOpts = A.agents.filter(a => a.memory && a.memory.content).slice(0, 60).map(a => ({ id: a.id, label: a.name + ' · ' + a.memory.sizeKb + 'kb', chipBorder: d.memoryCloneFrom === a.id ? '#58b6e6' : '#24272d', chipBg: d.memoryCloneFrom === a.id ? 'rgba(88,182,230,0.12)' : 'transparent', chipColor: d.memoryCloneFrom === a.id ? '#8fcdef' : '#9aa0a8', onClick: () => this.dset('memoryCloneFrom', a.id) }));
+    const importedLabel = d.importedMemory ? (Math.max(1, Math.round(d.importedMemory.length / 50)) + 'kb loaded') : 'no file chosen';
+    const dRegionOpts = ['us-east-1', 'us-west-2', 'eu-west-1', 'ap-south-1'].map(r => ({ label: r, chipBg: d.region === r ? 'rgba(255,255,255,0.06)' : 'transparent', chipBorder: d.region === r ? '#3a4048' : '#24272d', chipColor: d.region === r ? '#cfd3d8' : '#7e858f', onClick: () => this.dset('region', r) }));
+    const pStatus = d.trigger === 'continuous' ? 'active' : d.trigger === 'scheduled' ? 'scheduled' : 'idle';
+    const pm = SM[pStatus];
+    const pTask = d.task.trim() || this.pickTaskStable(d.type);
+    const pState = pStatus === 'active' ? ('▸ ' + pTask + ' · 00:00') : pStatus === 'scheduled' ? ('⏱ ' + schedSummary) : '○ idle · awaiting trigger';
+    const previewAgent = {
+      name: (d.name.trim() || baseNames[d.type]) + (d.count > 1 ? '-01' : ''),
+      type: d.type, model: d.model, region: d.region, typeColor: TC[d.type], typeBg: TB[d.type],
+      providerColor: PC[d.provider], harnessLine: SCL[d.scaffold] + ' · ' + SBL[d.sandbox],
+      statusColor: pm.c, statusLabel: pm.l, stateLine: pState,
+      dotAnim: pStatus === 'active' ? 'breathe 1.7s ease-in-out infinite' : 'none'
+    };
+
+    // ---- memory bank (fleet-wide) ----
+    const memoryBank = [...A.agents].sort((x, y) => y.memory.sizeKb - x.memory.sizeKb).map(a => ({
+      id: a.id, name: a.name, typeColor: TC[a.type], providerLabel: PL[a.provider] || a.provider, providerColor: PC[a.provider] || '#7e858f',
+      sizeKb: a.memory.sizeKb, updatedLabel: a.memory.sizeKb > 0 ? this.fmtAgo(a.memory.updatedAgo) : '—',
+      preview: a.memory.content ? a.memory.content.split('\n')[0] : '(empty)',
+      onExport: () => this.exportMemory(a.id), onClear: () => this.clearMemory(a.id), onHandoff: () => this.openHandoff(a.id),
+      handoffOpen: A.handoffFor === a.id, handoffTargets: A.agents.filter(x => x.id !== a.id).map(x => ({ id: x.id, name: x.name, onClick: () => this.doHandoff(x.id) }))
+    }));
+    const totalMemKb = A.agents.reduce((s, a) => s + a.memory.sizeKb, 0);
+    const providerBreakdown = this.providerCatalog().map(p => ({ label: p.label, color: PC[p.key], count: A.agents.filter(a => a.provider === p.key).length })).filter(p => p.count > 0);
+
+    return {
+      accent, clock: A.clock,
+      liveDot: liveOn ? accent : '#5f656e', liveText: liveOn ? 'LIVE' : 'PAUSED', liveAnim: liveOn ? 'breathe 1.7s ease-in-out infinite' : 'none',
+      counts, gridMin: compact ? '198px' : '250px', cardPad: compact ? '11px' : '13px',
+      query: A.query, onSearch: e => this.setState({ query: e.target.value }),
+      statusFilters, typeFilters, healthSegs, stats,
+      allRowBg: A.statusFilter === 'all' ? 'rgba(255,255,255,0.05)' : 'transparent',
+      resetStatus: () => this.setState({ statusFilter: 'all', typeFilter: 'all' }),
+      visibleAgents, filteredCount: visibleAgents.length,
+      filterLabel: A.statusFilter === 'all' ? (A.typeFilter === 'all' ? 'all agents' : A.typeFilter) : SM[A.statusFilter].l.toLowerCase(),
+      clearFocus: () => this.setState({ focusedId: null }),
+      selectAllVisible: () => this.setState(s => { const n = { ...s.selected }; visibleAgents.forEach(a => n[a.id] = true); return { selected: n }; }),
+      clearSelection: () => this.setState({ selected: {} }),
+      selectedCount, hasSelection: selectedCount > 0, bulkButtons,
+      focused, noFocus: !fa, feed: A.feed, tiles,
+      showSpawn: A.showSpawn, openSpawn: () => this.setState({ showSpawn: true }), closeSpawn: () => this.setState({ showSpawn: false }), stop: e => e.stopPropagation(),
+      draft: { name: d.name, task: d.task, count: d.count, namePlaceholder: baseNames[d.type], taskPlaceholder: this.pickTaskStable(d.type) },
+      onDraftName: e => this.dset('name', e.target.value), onDraftTask: e => this.dset('task', e.target.value),
+      countDec: () => this.dset('count', Math.max(1, d.count - 1)), countInc: () => this.dset('count', Math.min(8, d.count + 1)),
+      dTypeOpts, dModelOpts, dTrigOpts, dRegionOpts, showInterval: d.trigger === 'scheduled',
+      schedModeOpts, unitOpts, cronPresets, schedSummary, isCron: d.schedMode === 'cron', isInterval: d.schedMode === 'interval',
+      draftEvery: d.every, draftStartDate: d.startDate, draftStartTime: d.startTime, draftCron: d.cron,
+      onEvery: e => this.dset('every', e.target.value.replace(/[^0-9]/g, '') || ''), onStartDate: e => this.dset('startDate', e.target.value), onStartTime: e => this.dset('startTime', e.target.value), onCron: e => this.dset('cron', e.target.value),
+      draftClaude: d.claudeMd, onClaude: e => this.dset('claudeMd', e.target.value), claudeLines, toolGrid, toolCount,
+      providerOpts, modelOpts, scaffoldOpts, sandboxOpts, memSourceOpts, cloneFromOpts,
+      isFresh: d.memorySource === 'fresh', isClone: d.memorySource === 'clone', isImport: d.memorySource === 'import',
+      importedLabel, onTriggerImport: () => this.triggerDraftImport(),
+      viewMode: A.viewMode || 'fleet', isFleetView: (A.viewMode || 'fleet') === 'fleet', isMemoryView: A.viewMode === 'memory',
+      setFleetView: () => this.setState({ viewMode: 'fleet' }), setMemoryView: () => this.setState({ viewMode: 'memory' }),
+      fleetTabBg: (A.viewMode || 'fleet') === 'fleet' ? '#22262d' : 'transparent', fleetTabColor: (A.viewMode || 'fleet') === 'fleet' ? '#e6e8ea' : '#7e858f',
+      memTabBg: A.viewMode === 'memory' ? '#22262d' : 'transparent', memTabColor: A.viewMode === 'memory' ? '#e6e8ea' : '#7e858f',
+      memoryBank, totalMemKb, providerBreakdown,
+      previewAgent, spawnLabel: d.count > 1 ? ('SPAWN ' + d.count + ' AGENTS') : 'SPAWN AGENT', doSpawn: () => this.spawnAgents()
+    };
+  }
+}
+</script>
+
+
+</body></html>

@@ -1,0 +1,12 @@
+node_modules/
+dist/
+build/
+*.db
+*.db-journal
+*.sqlite
+.env
+.env.*
+!.env.example
+.DS_Store
+coverage/
+*.log
