@@ -1,0 +1,60 @@
+# WU-01 · Monorepo scaffold
+
+**Status detail:** ready · **Depends on:** —
+
+## Goal
+
+A running TypeScript monorepo skeleton: one command starts the server and the
+web app; CI-grade lint/test/typecheck scripts exist; the dark FLEETCTL shell
+renders.
+
+## Requirements
+
+1. pnpm workspaces at repo root:
+   - `apps/web` — Vite + React 18 + TypeScript.
+   - `apps/server` — Fastify + TypeScript, run via `tsx watch` in dev.
+   - `packages/shared` — plain TS library (placeholder `src/index.ts` export),
+     consumed by both apps via workspace protocol.
+2. Root `package.json` scripts: `dev` (server + web concurrently), `build`,
+   `test` (vitest across workspaces), `lint`, `typecheck`. Root
+   `tsconfig.base.json` with `strict: true`; each package extends it.
+3. Tooling: eslint (typescript-eslint, flat config) + prettier; vitest
+   configured in each package (a trivial passing test per package).
+4. Server: `GET /api/health` → `{ ok: true, version }`. Listens on
+   `127.0.0.1:4177`. CORS allows the Vite dev origin; Vite dev server proxies
+   `/api` and `/ws` to `:4177`.
+5. Web shell: full-viewport dark page matching the prototype's frame —
+   background `#0c0d0f`, IBM Plex Mono (self-host via `@fontsource/ibm-plex-mono`;
+   no Google Fonts network dependency), header bar with the FLEETCTL wordmark +
+   "agent control plane" subtitle and a live clock, empty main area with
+   "fleet offline" placeholder. Grid: `236px 1fr 384px` columns, `54px` header
+   row (see `prototype/extracted/template.html` root div).
+6. `.env.example` documenting `NAUARCH_PORT`, `NAUARCH_DB_PATH` (used from
+   WU-02 on).
+
+## Out of scope
+
+Any domain types, persistence, API beyond health, UI beyond the shell.
+
+## Acceptance criteria
+
+- [ ] `pnpm install && pnpm dev` starts both apps; the shell page renders at
+      the Vite URL with the header and ticking clock.
+- [ ] `curl localhost:4177/api/health` returns `{ ok: true, ... }`; the web
+      app fetches it through the Vite proxy and shows a green "server: ok"
+      dot in the header when reachable.
+- [ ] `pnpm lint`, `pnpm typecheck`, `pnpm test` all pass from a clean clone.
+- [ ] `packages/shared` is imported by both apps (even trivially) proving the
+      workspace wiring.
+
+## Verification
+
+```sh
+pnpm install
+pnpm lint && pnpm typecheck && pnpm test
+pnpm dev   # visit web URL: header + clock + server:ok; curl the health endpoint
+```
+
+## Decisions
+
+_(record deviations here during implementation)_

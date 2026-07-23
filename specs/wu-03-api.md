@@ -1,0 +1,73 @@
+# WU-03 · Control-plane API + event stream
+
+**Status detail:** ready · **Depends on:** WU-02
+
+## Goal
+
+The full HTTP/WS surface the dashboard needs. After this WU the product is
+drivable end-to-end with curl + a WS client.
+
+## Requirements
+
+### REST (`/api`, JSON, zod-validated bodies, typed error envelope)
+
+| Method & path | Behavior |
+|---------------|----------|
+| `GET /agents` | list, filters: `status`, `profile`, `q` (name/task substring) |
+| `POST /agents` | body: `SpawnDraft`; creates `count` agents (1–8, suffixed `-01…`), returns them; emits `FleetEvent` per agent |
+| `GET /agents/:id` | full agent incl. memory + metrics |
+| `PATCH /agents/:id` | update mutable config: name, claudeMd, tools, schedule, model |
+| `DELETE /agents/:id` | remove (must be non-active or `?force=1`) |
+| `POST /agents/:id/actions` | body `{ action: 'wake'\|'pause'\|'restart'\|'stop'\|'kill' }`; applies the state machine of `01-domain-model.md`; invalid transitions → 409 |
+| `POST /agents/actions` | bulk: `{ ids: string[], action }`; per-id results |
+| `GET /agents/:id/logs?n=100` | log tail |
+| `GET /agents/:id/memory` · `PUT …/memory` (import/replace) · `DELETE …/memory` (clear) · `GET …/memory/history` | memory ops, each version++ and event-emitting |
+| `POST /agents/:id/handoff` | `{ toId }`: move memory source→target per domain model; 409 if source empty or self |
+| `GET /fleet/summary` | counts by status/profile, health segments, 24h stats (tasks completed, errors, tokens, spawns) |
+| `GET /fleet/events?n=60` | recent feed |
+| `GET /catalogs` | providers/models/scaffolds/sandboxes/tools/presets from shared |
+
+In WU-03, actions only mutate DB state + emit events (no real execution —
+orchestrator arrives in WU-04 and subscribes to these same actions via an
+internal `ActionBus`; design the handler so WU-04 can attach without changing
+routes).
+
+### WebSocket (`/ws`)
+
+- Single channel; server pushes typed messages:
+  `{ kind: 'agent-updated', agent }`, `{ kind: 'log', entry }`,
+  `{ kind: 'event', event }`, `{ kind: 'summary', summary }`.
+- Client → server: `{ kind: 'subscribe-logs', agentId }` /
+  `unsubscribe-logs` (log lines for non-subscribed agents are not pushed;
+  status/events always are).
+- Heartbeat ping/pong every 30s; server tolerates reconnects.
+
+## Out of scope
+
+Real/simulated execution, schedule firing, auth (WU-10 adds token auth in
+front of this surface).
+
+## Acceptance criteria
+
+- [ ] Vitest integration tests (fastify `inject` + temp DB) for every route:
+      happy path + validation failure + state-machine 409s.
+- [ ] WS test: connect, spawn an agent via REST, receive `agent-updated` and
+      `event` frames; subscribe-logs then append log via repo → receive `log`
+      frame.
+- [ ] Handoff test: memory moves, both agents' versions bump, both logs and
+      the feed record it.
+- [ ] Error envelope is consistent: `{ error: { code, message, details? } }`.
+
+## Verification
+
+```sh
+pnpm test --filter server
+pnpm dev &
+curl -s localhost:4177/api/catalogs | head
+curl -s -X POST localhost:4177/api/agents -d @docs/examples/spawn-coding.json -H 'content-type: application/json'
+npx wscat -c ws://localhost:4177/ws   # observe frames while issuing actions
+```
+
+## Decisions
+
+_(record deviations here during implementation)_
