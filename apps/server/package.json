@@ -7,16 +7,24 @@
     "dev": "tsx watch src/index.ts",
     "build": "esbuild src/index.ts --bundle --platform=node --format=cjs --outfile=dist/index.cjs",
     "start": "node dist/index.cjs",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "tsx src/db/scripts/migrate.ts",
+    "db:seed": "tsx src/db/scripts/seed.ts",
+    "db:studio": "drizzle-kit studio",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@fastify/cors": "^11.0.1",
     "@nauarch/shared": "workspace:*",
+    "better-sqlite3": "^13.0.2",
+    "drizzle-orm": "^0.45.2",
     "fastify": "^5.4.0"
   },
   "devDependencies": {
+    "@types/better-sqlite3": "^9.6.0",
     "@types/node": "^26.1.1",
+    "drizzle-kit": "^0.31.10",
     "esbuild": "^0.25.6",
     "tsx": "^4.20.3",
     "typescript": "^5.8.3",
