@@ -1,0 +1,17 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background: #0c0d0f;
+  color: #e6e8ea;
+  font-family: 'IBM Plex Mono', monospace;
+}
