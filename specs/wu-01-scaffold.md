@@ -57,4 +57,17 @@ pnpm dev   # visit web URL: header + clock + server:ok; curl the health endpoint
 
 ## Decisions
 
-_(record deviations here during implementation)_
+- `packages/shared` is consumed as TypeScript source (`exports` → `./src/index.ts`,
+  the internal-package pattern): tsx, Vite, and vitest all resolve it directly,
+  so shared needs no build step. Consequently the server's `build` bundles with
+  esbuild to CJS (`dist/index.cjs`, run via `pnpm --filter @nauarch/server start`);
+  the entry uses an async `main()` because top-level await can't bundle to CJS.
+- Web ships an SSR smoke test (`App.test.tsx` via `renderToString`, no jsdom
+  dependency) asserting the header, clock, and "fleet offline" placeholder
+  render, in addition to the trivial `formatClock` unit test.
+- `prototype/**` is excluded from eslint — extracted reference sources, not
+  product code.
+- pnpm 11 requires explicit approval for dependency build scripts:
+  `allowBuilds: { esbuild: true }` in `pnpm-workspace.yaml`.
+- Clock format matches the prototype's `nowStr()`: local time, zero-padded
+  `HH:MM:SS`.
