@@ -10,6 +10,9 @@
   "scripts": {
     "dev": "pnpm --recursive --parallel dev",
     "build": "pnpm --recursive build",
+    "db:migrate": "pnpm --filter @nauarch/server db:migrate",
+    "db:seed": "pnpm --filter @nauarch/server db:seed",
+    "db:studio": "pnpm --filter @nauarch/server db:studio",
     "test": "pnpm --recursive test",
     "lint": "eslint .",
     "typecheck": "pnpm --recursive typecheck",
