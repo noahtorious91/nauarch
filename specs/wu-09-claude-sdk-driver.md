@@ -29,9 +29,10 @@ payoff of the WU-04 driver interface.
     lacks native pause (decide during refinement); `stop` = graceful
     interrupt; `kill` = process kill.
   - Model from `agent.model` (update the anthropic catalog to current model
-    ids in this WU). Auth via user's existing Claude Code credentials /
-    `ANTHROPIC_API_KEY`; fail the run with a clear `auth` taxonomy error if
-    absent.
+    ids in this WU). Auth resolved through `ctx.credentials` (the WU-04
+    resolver — env/Claude Code credentials in v1, Keychain via WU-11 later;
+    never read `process.env` in the driver); fail the run with a clear
+    `auth` taxonomy error if absent.
 - Memory: on run completion (and periodically if feasible), have the session
   append durable learnings to a `MEMORY.md` in the workspace via the system
   prompt contract; driver reads it → `memory-checkpoint` events. (Refine the

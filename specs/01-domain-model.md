@@ -81,7 +81,13 @@ Server computes `nextRunSec`; scheduled→active firing is the scheduler's job
 `openai #74aa9c` · `google #8ab4f8` · `openrouter #b08cf0` ·
 `minimax #e6b53d` · `selfhosted #9aa0a8`. Model lists ship as data in
 `packages/shared`; only `anthropic` is executable in v1 (model ids will be
-updated to current Claude models in WU-09).
+updated to current Claude models in WU-09). Executability is catalog data
+(`EXECUTABLE_PROVIDERS` / `EXECUTABLE_SCAFFOLDS`), not code: WU-12 extends it
+to openai/google/openrouter via the Vercel AI SDK driver, and WU-13 adds an
+`ollama` provider key whose models are discovered at runtime rather than
+shipped. Provider **credentials are never part of the domain model or the
+DB** — they live in the WU-11 secrets store (macOS Keychain); non-secret
+connection settings (e.g. the Ollama base URL) are server config.
 
 **Scaffolds** (`ScaffoldKey`): `claude-code` (Claude Code — agentic coding
 scaffold, the only executable one in v1) · `custom-loop` · `cursor-agent` ·

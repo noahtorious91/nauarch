@@ -15,7 +15,9 @@ the README.
   requires the token to be explicitly set.
 - **Config**: one typed config module (env + optional `nauarch.config.json`):
   port, DB path, concurrency cap, sim speed, grace window, token budgets,
-  workspace root. `.env.example` complete.
+  workspace root. `.env.example` complete. API keys are explicitly NOT
+  config — they belong to the WU-11 secrets store; config may only hold
+  non-secret connection settings (e.g. WU-13's Ollama base URL).
 - **Error taxonomy**: shared enum (`rate-limit`, `timeout`, `oom`, `auth`,
   `upstream`, `context-overflow`, `sandbox-crash`, `loop-guard`,
   `operator-kill`, mirroring the prototype's `pickError()` list) used by all

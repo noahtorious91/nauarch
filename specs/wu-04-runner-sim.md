@@ -32,6 +32,19 @@ interface RunHandle {
 Design rule: the orchestrator owns ALL DB writes and event emission; drivers
 only yield `RunnerEvent`s. Drivers must never import repos.
 
+Two forward-compatibility seams (consumed by WU-11/12/13 — cheap now,
+expensive to retrofit):
+
+- `RunContext` includes `credentials: CredentialsResolver`
+  (`resolve(provider): Promise<string | undefined>`) injected by the
+  orchestrator. v1 implementation is env-var backed (`ANTHROPIC_API_KEY`, …);
+  WU-11 swaps in the Keychain-backed secrets store with no driver changes.
+  Drivers must never read `process.env` directly.
+- The scaffold→driver registry must admit several real drivers side by side
+  (WU-09 `claude-code`, WU-12 `custom-loop`), and executability checks
+  consult catalog data (`EXECUTABLE_SCAFFOLDS` / `EXECUTABLE_PROVIDERS` in
+  `packages/shared`), never hardcoded provider or scaffold lists.
+
 ### Orchestrator (`apps/server/src/orchestrator.ts`)
 
 - Subscribes to the WU-03 `ActionBus`: `wake`/`restart` acquire a runner for

@@ -4,12 +4,16 @@ Ideas deliberately excluded from v1. Promote by writing a `wu-XX` spec and
 adding a ROADMAP row.
 
 ## Drivers & execution
-- **OpenAI / Google / OpenRouter / MiniMax / self-hosted (vLLM, Ollama)
-  drivers** — the provider catalog + colors already exist as data; each
-  becomes an `AgentRunner` implementation.
+- ~~OpenAI / Google / OpenRouter / MiniMax / self-hosted (vLLM, Ollama)
+  drivers — each becomes an `AgentRunner` implementation.~~ **Promoted &
+  reshaped**: one Vercel AI SDK driver covers the API providers (WU-12);
+  Ollama rides it keylessly (WU-13); keys live in the Keychain (WU-11).
+  Remaining here: vLLM/`selfhosted` polish beyond openai-compatible
+  passthrough, MiniMax verification.
 - **Container sandbox as default**; **microVM (Firecracker) sandbox**.
-- **Custom-loop scaffold** (bespoke plan-act-reflect) and
-  **assistants-runtime scaffold**.
+- ~~Custom-loop scaffold (bespoke plan-act-reflect)~~ **promoted into WU-12**
+  (it is the AI SDK driver's scaffold); **assistants-runtime scaffold** stays
+  here.
 - Run resumption after server restart (instead of marking unhealthy).
 - Operator chat: talk to a running agent from the detail panel.
 
