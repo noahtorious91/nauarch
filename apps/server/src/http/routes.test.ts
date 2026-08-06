@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { SpawnDraftSchema, type Agent } from '@nauarch/shared';
+import { MEMORY_TYPE_KEYS, SpawnDraftSchema, type Agent } from '@nauarch/shared';
 import { buildApp } from '../app.js';
 import { seed } from '../db/seed.js';
 
@@ -117,6 +117,26 @@ describe('GET/PATCH/DELETE /api/agents/:id', () => {
     const res = await get('/api/agents/AGT-9999');
     expect(res.statusCode).toBe(404);
     expect(res.json().error).toMatchObject({ code: 'NOT_FOUND' });
+  });
+
+  it('patches temperature and memoryType, rejecting out-of-range values', async () => {
+    const ok = await app.inject({
+      method: 'PATCH',
+      url: '/api/agents/AGT-1042',
+      payload: { temperature: 0.85, memoryType: 'graph' },
+    });
+    expect(ok.statusCode).toBe(200);
+    expect(ok.json().agent).toMatchObject({ temperature: 0.85, memoryType: 'graph' });
+    expect((await get('/api/agents/AGT-1042')).json().agent).toMatchObject({
+      temperature: 0.85,
+      memoryType: 'graph',
+    });
+
+    for (const payload of [{ temperature: 1.4 }, { temperature: -1 }, { memoryType: 'psychic' }]) {
+      const bad = await app.inject({ method: 'PATCH', url: '/api/agents/AGT-1042', payload });
+      expect(bad.statusCode).toBe(400);
+      expect(bad.json().error.code).toBe('VALIDATION');
+    }
   });
 
   it('patches mutable config only', async () => {
@@ -287,5 +307,15 @@ describe('fleet routes', () => {
     expect(body.tools).toHaveLength(12);
     expect(body.presets.coding.tools).toContain('bash');
     expect(SpawnDraftSchema.parse({})).toBeTruthy();
+  });
+
+  it('catalogs exposes the sprite catalogs the UI renders identity from', async () => {
+    const body = (await get('/api/catalogs')).json();
+    expect(Object.keys(body.memoryTypes)).toEqual([...MEMORY_TYPE_KEYS]);
+    expect(body.memoryTypes.vector).toMatchObject({ code: 'M-02', gemShape: 'hexagon' });
+    expect(body.scaffoldChassis['claude-code']).toMatchObject({ code: 'H-01', chassis: 'HAULER' });
+    expect(body.providerLiveries.anthropic).toMatchObject({ abbr: 'ANT' });
+    expect(body.providerLiveries.anthropic.palette.H).toBe('#f5b301');
+    expect(body.neutralLivery.V).toBe('#101010');
   });
 });

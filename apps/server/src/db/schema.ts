@@ -28,6 +28,8 @@ export const agents = sqliteTable('agents', {
   error: text('error'),
   claudeMd: text('claude_md').notNull(),
   tools: text('tools', { mode: 'json' }).$type<ToolsMap>().notNull(),
+  temperature: real('temperature').notNull().default(0.5),
+  memoryType: text('memory_type').notNull().default('stateless'),
   memoryContent: text('memory_content').notNull().default(''),
   memoryVersion: integer('memory_version').notNull().default(0),
   memorySizeKb: real('memory_size_kb').notNull().default(0),
