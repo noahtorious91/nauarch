@@ -62,6 +62,11 @@ Specs are code: changes to behavior require a spec edit in the same PR/commit.
   python3 tools/extract_bundle.py "design/configurator/Agent Configurator (standalone).html" \
       design/configurator/extracted --fonts apps/web/public/fonts
   ```
-  Extracted sources are committed; `--fonts` output is gitignored build input.
+  Extracted sources are committed; `--fonts` output is gitignored build input,
+  so run the configurator line above once after a fresh clone or `pnpm dev`
+  will 404 on `/fonts/*`.
+- `node tools/port_sprite_data.mjs` — regenerate
+  `packages/ui/src/sprite/facets.generated.ts` from the configurator's facet
+  polygons. Never hand-edit the generated file.
 - (After WU-01) `pnpm dev` — run server + web concurrently; `pnpm test` — all
   workspace tests; `pnpm lint`.

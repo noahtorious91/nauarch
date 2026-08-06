@@ -120,21 +120,29 @@ a `vector` agent still has versioned memory content.
 Derived identity, never stored:
 
 ```
-serial   = <unit:3> - <chassisCode> - <providerAbbr> - <memoryCode>
-         = 001-H01-ANT-M02
+serial   = <unit> - <chassisCode> - <providerAbbr> - <memoryCode>
+         = 1042-H01-ANT-M02
 
-checksum = <serial>.T<temp*100:3>.<toolMask:2hex>
-         = 001-H01-ANT-M02.T050.0A
+checksum = <serial>.T<temp*100:3>.<toolMask:3hex>
+         = 1042-H01-ANT-M02.T050.00A
 ```
 
-- `unit` — the numeric part of `AgentId` (`AGT-1042` → `042`), zero-padded to 3
+- `unit` — the numeric part of `AgentId`, left-padded to a **minimum** of 3
+  digits and never truncated. `AGT-1042` → `1042`.
 - `chassisCode` / `memoryCode` — catalog codes with the hyphen stripped
 - `providerAbbr` — `ANT`, `OAI`, `GGL`, `OPR`, `MMX`, `SLF` (the configurator's
   `MTA`/`MST`/`LOC` are renamed to match our provider keys)
 - `toolMask` — bitmask over `TOOL_KEYS` in catalog order, uppercase hex
 
-The domain has 12 tools, so the mask is 3 hex digits, not the configurator's
-2. Recorded here because it is a visible format change.
+Two format changes from the configurator, both from our larger catalogs:
+
+- The domain has 12 tools, so the mask is 3 hex digits rather than 2.
+- The configurator numbered units 1–6 and padded to 3. Our ids start at
+  `AGT-1042`, so padding-to-3 would have to *truncate* to stay 3 wide — which
+  makes `AGT-1042` and `AGT-2042` share a serial. Identity strings must not
+  collide, so the unit is padded but never truncated. Because every id is
+  ≥1042, real serials are uniformly 4 digits anyway; the fixed-width look
+  survives until `AGT-10000`.
 
 ## 7 · Module contract
 

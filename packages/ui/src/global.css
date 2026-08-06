@@ -1,0 +1,132 @@
+/* Global resets, custom properties and keyframes for the design system
+   (specs/02-design-system.md). The :root block must stay in sync with
+   tokens.ts — a test asserts they match. */
+
+:root {
+  --bg: #000000;
+  --panel: #0a0a0a;
+  --panel2: #111111;
+  --panel3: #1a1a1a;
+  --line: #2a2a2a;
+  --text: #f4f4f2;
+  --muted: #6f6f6b;
+  --amber: #f5b301;
+  --amber-bright: #ffd45e;
+  --on-amber: #000000;
+  --chamfer: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  --chamfer-button: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+  --font-display: 'Chakra Petch', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-display);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--amber);
+}
+a:hover {
+  color: var(--amber-bright);
+}
+
+::selection {
+  background: var(--amber);
+  color: var(--on-amber);
+}
+
+/* All data entry is mono — display type is for identity, never for data. */
+input,
+textarea,
+button,
+select {
+  font-family: var(--font-mono);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: 1px solid var(--amber);
+}
+
+/* Thin dark scrollbars so panels keep their edges. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--line);
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@keyframes pxBlink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+@keyframes pxBob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes pxGlow {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 3px currentColor);
+  }
+  50% {
+    filter: drop-shadow(0 0 10px currentColor);
+  }
+}
+
+@keyframes scanline {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(1000%);
+  }
+}
+
+/* Every animation in this system is decorative, so all of them go. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

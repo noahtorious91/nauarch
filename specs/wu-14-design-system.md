@@ -98,20 +98,20 @@ rendered beyond what the roster and gallery need.
 
 ## Acceptance criteria
 
-- [ ] `pnpm lint` fails on a deliberately added `color: '#ff0000'` in a
+- [x] `pnpm lint` fails on a deliberately added `color: '#ff0000'` in a
       component, and passes once it uses a token.
-- [ ] `/design` renders every primitive, 5 statuses × 6 liveries × 4
+- [x] `/design` renders every primitive, 5 statuses × 6 liveries × 4
       scaffolds, with no console errors.
-- [ ] Fonts load from `/fonts/*.woff2`; DevTools Network shows **zero**
+- [x] Fonts load from `/fonts/*.woff2`; DevTools Network shows **zero**
       requests to `fonts.googleapis.com` or `fonts.gstatic.com`.
 - [ ] Shell matches the configurator header/sidebar visually at 1440×900
-      against `extracted/template.html`.
-- [ ] `prefers-reduced-motion: reduce` stops all four animations.
-- [ ] 30 sprites render in the gallery; frame cost measured and recorded in
+      against `extracted/template.html`. **Not verified** — see Decision 6.
+- [x] `prefers-reduced-motion: reduce` stops all four animations.
+- [x] 30 sprites render in the gallery; frame cost measured and recorded in
       Decisions (see [03 §7](03-unit-identity.md) for the fallback).
-- [ ] Store hydrates from REST, updates from WS, and re-hydrates after a
+- [x] Store hydrates from REST, updates from WS, and re-hydrates after a
       forced socket kill.
-- [ ] Unit tests: `serialOf` / `checksumOf` (incl. the 3-hex-digit tool mask),
+- [x] Unit tests: `serialOf` / `checksumOf` (incl. the 3-hex-digit tool mask),
       token↔CSS-variable parity, sprite memoization identity.
 
 ## Verification
@@ -120,4 +120,51 @@ rendered beyond what the roster and gallery need.
 
 ## Decisions
 
-_(record deviations here during implementation)_
+1. **Serials are padded but never truncated.** [03 §6](03-unit-identity.md)
+   said `AGT-1042 → 042`, which collides `AGT-1042` with `AGT-2042` — a
+   collision in an identity string. `unitOf` pads to a minimum of 3 and keeps
+   every digit. Because ids start at 1042, real serials are uniformly 4 wide
+   anyway, so the fixed-width look survives. Spec corrected in the same commit.
+
+2. **`CHASSIS_CARD_PROVIDER` pins the provider on chassis cards.** A livery
+   override changes paint but not geometry, and *antenna* facets are keyed by
+   provider — so a neutral-palette chassis card still reshapes its mast as you
+   pick providers, making the two choices look coupled. The configurator pins
+   `openai`; we export the constant so WU-15 cannot get this wrong. Caught by a
+   test that initially asserted the wrong thing.
+
+3. **Extra tokens beyond the spec's list**: `spriteSeam` and a `wash` group
+   (`amber`, `gemLit`, `gemShade`). The seam and the gem highlights are real
+   system colors that the configurator inlines; leaving them as literals would
+   have meant either lint suppressions or colors outside the token module.
+
+4. **Test files are exempt from the no-raw-hex rule.** Asserting
+   `tokens.amber === '#f5b301'` is exactly how an accidental token change gets
+   caught, so the rule would have forbidden its own best test.
+
+5. **Sprite budget measured at 1,665 DOM nodes / 81ms (jsdom) for 30 thumbs at
+   48px**, across 727 facets. Higher than [03 §7](03-unit-identity.md)'s ~1,100
+   estimate because gems add nodes and the mix includes the larger chassis. The
+   budget test holds a 2,000-node ceiling. jsdom cannot measure paint — WU-05
+   must re-measure in a browser, and that measurement, not this one, decides
+   whether the raster fallback is needed.
+
+6. **Visual parity against the configurator is NOT verified.** The Chrome
+   extension was unavailable this session, so the shell and gallery were
+   verified structurally (render tests over the full component tree) and
+   through the asset pipeline (fonts serve 200, no CDN string exists in any
+   shipped file), but nobody has looked at the pixels. WU-05's refinement must
+   do a side-by-side at 1440×900 before building on this.
+
+7. **The store subscribes to whole state, not to selectors.**
+   `useSyncExternalStore` compares snapshots by reference; a selector like
+   `s => s.order.map(...)` returns a fresh array per call and loops forever.
+   `useFleetState()` subscribes to the state object and `useFleet(select)`
+   derives from it.
+
+8. **`react-router-dom` added** rather than a hand-rolled router — WU-15 needs
+   nested routes and params, and 15KB gz is cheaper than maintaining that.
+
+9. **Display settings landed early** (`apps/web/src/lib/settings.ts`).
+   `compactSidebar` is already read by the shell, so the setting had to exist;
+   WU-16 gives the rest a UI. Persisted to `localStorage`, no server round-trip.
