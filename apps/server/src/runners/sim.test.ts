@@ -35,6 +35,8 @@ function makeAgent(overrides: Partial<Agent> = {}): Agent {
     error: null,
     claudeMd: PROFILE_PRESETS.coding.claudeMd,
     tools: profileToolsMap('coding'),
+    temperature: 0.5,
+    memoryType: 'stateless',
     memory: { content: '', version: 0, sizeKb: 0, updatedAt: now },
     metrics: { tasksDone: 0, errRatePct: 0, tokensK: 0, latencyMs: 400, cpuPct: 20, uptimeHours: 0 },
     createdAt: now,

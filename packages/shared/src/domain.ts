@@ -4,6 +4,9 @@
 import { z } from 'zod';
 import {
   AGENT_STATUS_KEYS,
+  DEFAULT_MEMORY_TYPE,
+  DEFAULT_TEMPERATURE,
+  MEMORY_TYPE_KEYS,
   PROFILE_KEYS,
   PROFILE_PRESETS,
   PROVIDER_KEYS,
@@ -27,6 +30,10 @@ export const ScaffoldKeySchema = z.enum(SCAFFOLD_KEYS);
 export const SandboxKeySchema = z.enum(SANDBOX_KEYS);
 export const ToolKeySchema = z.enum(TOOL_KEYS);
 export const RegionSchema = z.enum(REGIONS);
+export const MemoryTypeKeySchema = z.enum(MEMORY_TYPE_KEYS);
+
+/** Sampling temperature, 0–1 (specs/01-domain-model.md). */
+export const TemperatureSchema = z.number().min(0).max(1);
 
 export const TriggerSchema = z.enum(['ondemand', 'scheduled', 'continuous']);
 export type Trigger = z.infer<typeof TriggerSchema>;
@@ -112,6 +119,10 @@ export const AgentSchema = z.object({
   error: z.string().nullable(),
   claudeMd: z.string(),
   tools: ToolsMapSchema,
+  temperature: TemperatureSchema,
+  /** Memory *substrate* — how the agent recalls. Orthogonal to `memory`. */
+  memoryType: MemoryTypeKeySchema,
+  /** Memory *contents* — what it currently holds. */
   memory: MemorySchema,
   metrics: AgentMetricsSchema,
   createdAt: isoDateTime,
@@ -177,5 +188,7 @@ export const SpawnDraftSchema = z.object({
   schedule: ScheduleSpecSchema.default({ mode: 'interval', every: 15, unit: 'minutes' }),
   claudeMd: z.string().default(PROFILE_PRESETS.coding.claudeMd),
   tools: ToolsMapSchema.default(profileToolsMap('coding')),
+  temperature: TemperatureSchema.default(DEFAULT_TEMPERATURE),
+  memoryType: MemoryTypeKeySchema.default(DEFAULT_MEMORY_TYPE),
 });
 export type SpawnDraft = z.infer<typeof SpawnDraftSchema>;

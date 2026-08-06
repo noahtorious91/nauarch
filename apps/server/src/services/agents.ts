@@ -109,6 +109,8 @@ export function spawnAgents(ctx: Ctx, draft: SpawnDraft): Agent[] {
       error: null,
       claudeMd: draft.claudeMd,
       tools: draft.tools,
+      temperature: draft.temperature,
+      memoryType: draft.memoryType,
       memory: { content: '', version: 0, sizeKb: 0, updatedAt: nowIso() },
       metrics: { tasksDone: 0, errRatePct: 0, tokensK: 0, latencyMs: 0, cpuPct: 0, uptimeHours: 0 },
     });

@@ -50,14 +50,14 @@ surfaced but not yet passed to a driver (WU-09/WU-12 consume it, via
 
 ## Acceptance criteria
 
-- [ ] `pnpm test` green across the workspace; migration applies to a copy of
+- [x] `pnpm test` green across the workspace; migration applies to a copy of
       the existing dev DB without data loss.
-- [ ] `AgentSchema` rejects `temperature: 1.4` and `memoryType: 'psychic'`.
-- [ ] `PATCH /api/agents/:id` round-trips both fields and rejects
+- [x] `AgentSchema` rejects `temperature: 1.4` and `memoryType: 'psychic'`.
+- [x] `PATCH /api/agents/:id` round-trips both fields and rejects
       out-of-range values with the 400 `VALIDATION` envelope.
-- [ ] Seed produces all five substrates; `GET /api/catalogs` exposes
+- [x] Seed produces all five substrates; `GET /api/catalogs` exposes
       `memoryTypes`, `scaffoldChassis` and `providerLiveries`.
-- [ ] No surface reads the fields yet — this WU changes no pixels.
+- [x] No surface reads the fields yet — this WU changes no pixels.
 
 ## Verification
 
@@ -70,4 +70,41 @@ curl -s localhost:4177/api/catalogs | jq '.memoryTypes, .providerLiveries'
 
 ## Decisions
 
-_(record deviations here during implementation)_
+1. **Catalogs carry a `spriteId`.** `PROVIDER_LIVERIES` and
+   `SCAFFOLD_CHASSIS` each expose the key the configurator's facet data is
+   filed under (`openrouter → 'meta'`, `custom-loop → 'hermes'`). Without it
+   WU-14 would have to hardcode the configurator→domain mapping next to the
+   ported polygons, which is exactly the drift
+   [03-unit-identity.md](03-unit-identity.md) exists to prevent. The mapping
+   is catalog data, so it lives with the catalogs.
+
+2. **Also exported: `livery()`, `LIVERY_RECESS`, `NEUTRAL_LIVERY`,
+   `GEM_SHAPES`, `DEFAULT_MEMORY_TYPE`, `DEFAULT_TEMPERATURE`.** The spec
+   named only the two record catalogs, but the constructor and the neutral
+   palette are part of the same data set — WU-14 needs the neutral livery for
+   chassis cards, and re-deriving it there would duplicate four hex values
+   outside the token module.
+
+3. **Seed invariant: `stateless` ⇒ no memory content.** A stateless agent
+   holding persisted content contradicts its own substrate. The three
+   memory-free seed agents are exactly the two `stateless` ones plus
+   `doc-synth-03` (`graph`, unhealthy, never checkpointed) — an empty
+   non-stateless memory is legitimate, the reverse is not. Asserted in
+   `seed.test.ts`.
+
+4. **Status colors are asserted to exclude amber and to be distinct.**
+   `domain.test.ts` fails if a future edit paints a status `#f5b301`, which
+   would make it read as "selected" (see
+   [02-design-system.md §3](02-design-system.md)).
+
+5. **`temperature` is stored but unused by runners.** No driver reads it yet;
+   WU-09/WU-12 consume it via `RunContext.agent`. Likewise `memoryType` is
+   declarative — nothing behaves differently by substrate (backlog).
+
+6. **Migration verified against a purpose-built pre-`0001` database**, not the
+   dev DB, which already carried `0001` by the time it was checked. A grep
+   confirmed no test uses `defaultDbPath()` — every test passes `:memory:` or
+   a temp file — so nothing in the suite mutates it. The check built a DB from
+   `0000` alone, inserted 12 legacy-shaped agents with memory and metrics,
+   then ran `db:migrate`: all 12 rows preserved, memory content/version and
+   metrics JSON intact, new columns defaulted.

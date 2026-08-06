@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { AgentSchema } from '@nauarch/shared';
+import { AgentSchema, MEMORY_TYPE_KEYS } from '@nauarch/shared';
 import { createDb, type Db } from './client.js';
 import { runMigrations } from './migrate.js';
 import { seed } from './seed.js';
@@ -64,6 +64,24 @@ describe('seed', () => {
     const events = repos.events.recent(60);
     expect(events.filter((e) => e.kind === 'status')).toHaveLength(3);
     expect(events.filter((e) => e.kind === 'error')).toHaveLength(2);
+  });
+
+  it('spreads all five memory substrates and varied temperatures', () => {
+    const agents = seed(db);
+    expect(new Set(agents.map((a) => a.memoryType))).toEqual(new Set(MEMORY_TYPE_KEYS));
+
+    // A stateless agent holding persisted content would contradict itself.
+    for (const a of agents.filter((a) => a.memoryType === 'stateless')) {
+      expect(a.memory.content).toBe('');
+      expect(a.memory.version).toBe(0);
+    }
+
+    const temps = agents.map((a) => a.temperature);
+    expect(new Set(temps).size).toBeGreaterThan(1);
+    for (const t of temps) {
+      expect(t).toBeGreaterThanOrEqual(0);
+      expect(t).toBeLessThanOrEqual(1);
+    }
   });
 
   it('scheduled agents carry a schedule and countdown', () => {

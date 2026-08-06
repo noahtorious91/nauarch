@@ -23,6 +23,8 @@ function makeInput(overrides: Partial<AgentCreateInput> = {}): AgentCreateInput 
     error: null,
     claudeMd: PROFILE_PRESETS.coding.claudeMd,
     tools: profileToolsMap('coding'),
+    temperature: 0.5,
+    memoryType: 'stateless',
     memory: { content: '', version: 0, sizeKb: 0, updatedAt: new Date().toISOString() },
     metrics: { tasksDone: 0, errRatePct: 0, tokensK: 0, latencyMs: 0, cpuPct: 0, uptimeHours: 0 },
     ...overrides,

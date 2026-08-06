@@ -7,11 +7,15 @@ import {
   AgentStatusSchema,
   ProfileSchema,
   PROVIDERS,
+  PROVIDER_LIVERIES,
   PROFILE_PRESETS,
   SCAFFOLDS,
+  SCAFFOLD_CHASSIS,
   SANDBOXES,
   TOOLS,
   REGIONS,
+  MEMORY_TYPES,
+  NEUTRAL_LIVERY,
   EXECUTABLE_PROVIDERS,
   EXECUTABLE_SCAFFOLDS,
   SpawnDraftSchema,
@@ -40,6 +44,8 @@ const PatchBodySchema = AgentSchema.pick({
   tools: true,
   schedule: true,
   model: true,
+  temperature: true,
+  memoryType: true,
 }).partial();
 
 const ActionBodySchema = z.object({ action: AgentActionSchema });
@@ -189,11 +195,15 @@ export function registerRoutes(app: FastifyInstance, ctx: Ctx): void {
   app.get('/api/catalogs', () => ({
     providers: PROVIDERS,
     executableProviders: EXECUTABLE_PROVIDERS,
+    providerLiveries: PROVIDER_LIVERIES,
     scaffolds: SCAFFOLDS,
     executableScaffolds: EXECUTABLE_SCAFFOLDS,
+    scaffoldChassis: SCAFFOLD_CHASSIS,
     sandboxes: SANDBOXES,
     tools: TOOLS,
     regions: REGIONS,
     presets: PROFILE_PRESETS,
+    memoryTypes: MEMORY_TYPES,
+    neutralLivery: NEUTRAL_LIVERY,
   }));
 }

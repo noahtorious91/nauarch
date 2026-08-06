@@ -9,6 +9,7 @@ import {
   type AgentMetrics,
   type FleetEventKind,
   type LogLevel,
+  type MemoryTypeKey,
   type Profile,
   type ScheduleSpec,
 } from '@nauarch/shared';
@@ -44,6 +45,9 @@ interface SeedSpec {
   nextRunSec?: number;
   idleForSec?: number;
   error?: string;
+  /** Substrate. `stateless` implies `withMemory: false` — asserted in tests. */
+  memoryType: MemoryTypeKey;
+  temperature: number;
   metrics: AgentMetrics;
   withMemory: boolean;
   logLines: string[];
@@ -65,6 +69,7 @@ const SEED_SPECS: SeedSpec[] = [
     name: 'code-reviewer-01', profile: 'coding', provider: 'anthropic', model: 'claude-sonnet-4.6',
     region: 'us-east-1', status: 'active', harness: claudeLocal, trigger: 'ondemand',
     task: 'Reviewing PR #4821', progress: 62, elapsedSec: 180,
+    memoryType: 'vector', temperature: 0.2,
     metrics: m(214, 1.2, 412, 320, 44, 36), withMemory: true,
     logLines: ['cloned octo/api@main', 'npm ci · 1284 pkgs', 'running 412 tests…', 'tests 408/412 pass', '▸ Reviewing PR #4821'],
   },
@@ -72,6 +77,7 @@ const SEED_SPECS: SeedSpec[] = [
     name: 'research-scout-01', profile: 'research', provider: 'anthropic', model: 'claude-opus-4.6',
     region: 'us-west-2', status: 'active', harness: claudeLocal, trigger: 'ondemand',
     task: 'Synthesizing 14 sources', progress: 38, elapsedSec: 260,
+    memoryType: 'graph', temperature: 0.6,
     metrics: m(96, 0.8, 220, 540, 31, 18), withMemory: true,
     logLines: ['fetched 14 sources', 'parsed 220 claims', 'dedup → 180 unique', '▸ Synthesizing 14 sources'],
   },
@@ -79,6 +85,7 @@ const SEED_SPECS: SeedSpec[] = [
     name: 'support-triage-01', profile: 'support', provider: 'anthropic', model: 'claude-haiku-4.6',
     region: 'eu-west-1', status: 'active', harness: claudeLocal, trigger: 'ondemand',
     task: 'Triaging ticket #88213', progress: 81, elapsedSec: 95,
+    memoryType: 'episodic', temperature: 0.3,
     metrics: m(523, 2.1, 130, 210, 22, 72), withMemory: true,
     logLines: ['classified → billing', 'confidence 0.92', 'drafted reply', '▸ Triaging ticket #88213'],
   },
@@ -86,7 +93,8 @@ const SEED_SPECS: SeedSpec[] = [
     name: 'pr-synth-02', profile: 'coding', provider: 'anthropic', model: 'claude-sonnet-4.6',
     region: 'us-east-1', status: 'scheduled', harness: claudeLocal, trigger: 'scheduled',
     schedule: { mode: 'interval', every: 15, unit: 'minutes' }, nextRunSec: 540,
-    task: 'Generating API docs', metrics: m(88, 0.5, 96, 410, 12, 60), withMemory: true,
+    task: 'Generating API docs', memoryType: 'session', temperature: 0.25,
+    metrics: m(88, 0.5, 96, 410, 12, 60), withMemory: true,
     logLines: ['diff +142 −38', 'pushed agent/fix-42', 'lint: 3 warnings'],
   },
   {
@@ -94,7 +102,8 @@ const SEED_SPECS: SeedSpec[] = [
     region: 'us-west-2', status: 'scheduled',
     harness: { scaffold: 'assistants-api', sandbox: 'container' }, trigger: 'scheduled',
     schedule: { mode: 'cron', expr: '0 9 * * *' }, nextRunSec: 3600,
-    task: 'Crawling 38 competitor pages', metrics: m(132, 1.9, 305, 620, 8, 88), withMemory: true,
+    task: 'Crawling 38 competitor pages', memoryType: 'vector', temperature: 0.55,
+    metrics: m(132, 1.9, 305, 620, 8, 88), withMemory: true,
     logLines: ['fetched 14 sources', 'embedding 1.2k chunks', 'cross-checking dates'],
   },
   {
@@ -102,6 +111,7 @@ const SEED_SPECS: SeedSpec[] = [
     region: 'eu-west-1', status: 'idle',
     harness: { scaffold: 'custom-loop', sandbox: 'container' }, trigger: 'ondemand',
     idleForSec: 1200, task: 'Routing escalation queue',
+    memoryType: 'episodic', temperature: 0.35,
     metrics: m(845, 3.2, 180, 190, 6, 90), withMemory: true,
     logLines: ['routed to tier-2', 'linked KB-2281', 'SLA 38m remaining'],
   },
@@ -109,6 +119,7 @@ const SEED_SPECS: SeedSpec[] = [
     name: 'refactor-bot-03', profile: 'coding', provider: 'anthropic', model: 'claude-sonnet-4.6',
     region: 'us-east-1', status: 'idle', harness: claudeLocal, trigger: 'ondemand',
     idleForSec: 600, task: 'Refactoring auth module',
+    memoryType: 'stateless', temperature: 0.15,
     metrics: m(310, 1.4, 260, 350, 9, 44), withMemory: false,
     logLines: ['applied patch auth.go', 'diff +142 −38', 'tests 408/412 pass'],
   },
@@ -117,13 +128,15 @@ const SEED_SPECS: SeedSpec[] = [
     region: 'ap-south-1', status: 'unhealthy',
     harness: { scaffold: 'custom-loop', sandbox: 'container' }, trigger: 'ondemand',
     error: 'rate limit exceeded (429)', task: 'Extracting citations',
+    memoryType: 'graph', temperature: 0.7,
     metrics: m(57, 4.8, 88, 1050, 3, 12), withMemory: false,
     logLines: ['parsed 220 claims', 'scoring relevance', '✕ rate limit exceeded (429)'],
   },
   {
     name: 'faq-responder-03', profile: 'support', provider: 'anthropic', model: 'claude-haiku-4.6',
     region: 'us-east-1', status: 'paused', harness: claudeLocal, trigger: 'ondemand',
-    task: 'Tagging inbox backlog', metrics: m(402, 2.7, 105, 240, 0, 55), withMemory: true,
+    task: 'Tagging inbox backlog', memoryType: 'session', temperature: 0.4,
+    metrics: m(402, 2.7, 105, 240, 0, 55), withMemory: true,
     logLines: ['classified → billing', 'sentiment: negative'],
   },
   {
@@ -131,6 +144,7 @@ const SEED_SPECS: SeedSpec[] = [
     region: 'us-west-2', status: 'idle',
     harness: { scaffold: 'custom-loop', sandbox: 'local-shell' }, trigger: 'ondemand',
     idleForSec: 2400, task: 'Running test suite (412)',
+    memoryType: 'session', temperature: 0.1,
     metrics: m(126, 0.9, 140, 380, 4, 21), withMemory: true,
     logLines: ['running 412 tests…', 'tests 408/412 pass'],
   },
@@ -138,6 +152,7 @@ const SEED_SPECS: SeedSpec[] = [
     name: 'citation-chk-04', profile: 'research', provider: 'anthropic', model: 'claude-opus-4.6',
     region: 'eu-west-1', status: 'unhealthy', harness: claudeLocal, trigger: 'ondemand',
     error: 'tool timeout after 30s', task: 'Fact-checking draft v3',
+    memoryType: 'vector', temperature: 0.45,
     metrics: m(73, 3.9, 190, 880, 2, 9), withMemory: true,
     logLines: ['cross-checking dates', '✕ tool timeout after 30s'],
   },
@@ -145,7 +160,8 @@ const SEED_SPECS: SeedSpec[] = [
     name: 'sentiment-w-04', profile: 'support', provider: 'selfhosted', model: 'llama-3.1-70b · vLLM',
     region: 'ap-south-1', status: 'paused',
     harness: { scaffold: 'custom-loop', sandbox: 'local-shell' }, trigger: 'ondemand',
-    task: 'Sentiment on 220 tickets', metrics: m(268, 1.1, 76, 450, 0, 30), withMemory: false,
+    task: 'Sentiment on 220 tickets', memoryType: 'stateless', temperature: 0.65,
+    metrics: m(268, 1.1, 76, 450, 0, 30), withMemory: false,
     logLines: ['sentiment: negative', 'Summarizing CSAT survey'],
   },
 ];
@@ -181,6 +197,8 @@ export function seed(db: Db): Agent[] {
       error: spec.error ?? null,
       claudeMd: PROFILE_PRESETS[spec.profile].claudeMd,
       tools: profileToolsMap(spec.profile),
+      temperature: spec.temperature,
+      memoryType: spec.memoryType,
       memory: { content: '', version: 0, sizeKb: 0, updatedAt: nowIso() },
       metrics: spec.metrics,
     };

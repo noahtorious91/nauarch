@@ -41,6 +41,8 @@ function rowToAgent(row: AgentRow): Agent {
     error: row.error,
     claudeMd: row.claudeMd,
     tools: row.tools,
+    temperature: row.temperature,
+    memoryType: row.memoryType,
     memory: {
       content: row.memoryContent,
       version: row.memoryVersion,
@@ -73,6 +75,8 @@ function agentToRow(a: Agent): typeof agents.$inferInsert {
     error: a.error,
     claudeMd: a.claudeMd,
     tools: a.tools,
+    temperature: a.temperature,
+    memoryType: a.memoryType,
     memoryContent: a.memory.content,
     memoryVersion: a.memory.version,
     memorySizeKb: a.memory.sizeKb,
