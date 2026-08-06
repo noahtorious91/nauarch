@@ -25,8 +25,25 @@ adding a ROADMAP row.
 - Notifications (desktop/push) on unhealthy or completion.
 - Region field becomes real (execution placement).
 
+## Design
+- **Fourth chassis sprite** (working name **STATION**) for `assistants-api`,
+  which currently reuses SCOUT — see
+  [03-unit-identity.md §4](03-unit-identity.md). Escalate out of the backlog
+  if WU-05's grid proves two scaffolds sharing a silhouette is confusing.
+- Sprite raster cache (canvas → data-URI keyed by
+  `provider|scaffold|memoryType|size`) if DOM facets do not hold 60fps in a
+  30+ agent grid. Fallback is specified in
+  [03-unit-identity.md §7](03-unit-identity.md).
+- CRT `scanline` overlay: the keyframe ships in the design system but no
+  surface uses it yet.
+- Light theme, or any theme at all beyond the one — the token module makes it
+  possible; nothing in v1 needs it.
+
 ## Memory
 - Shared memory pools / team memory; semantic (vector) recall.
+- `memoryType` becomes functional rather than declarative: `vector` actually
+  embeds, `graph` actually builds a graph. WU-17 stores the substrate; no
+  runner behaves differently by it yet.
 - Memory quotas + compaction; automatic distillation of run transcripts.
 
 ## Ops

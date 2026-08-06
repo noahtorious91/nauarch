@@ -12,3 +12,4 @@ coverage/
 *.log
 *.db-shm
 *.db-wal
+apps/web/public/fonts/

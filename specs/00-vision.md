@@ -46,8 +46,16 @@ agents — who wants k9s/htop-grade situational awareness and control.
 - Real execution via Claude Agent SDK driver (Anthropic only in v1).
 - Scheduling: on-demand, fixed interval, cron, continuous.
 - Memory bank with export/import/clear/handoff.
-- Visual language of the prototype: IBM Plex Mono, `#0c0d0f` background,
-  accent `#4cd07d`, 3-column grid (rail 236px · main · detail 384px).
+- Visual language of the agent configurator: Chakra Petch + JetBrains Mono,
+  `#000` ground, amber `#f5b301` accent, chamfered panels, and pixel-art unit
+  sprites encoding each agent's configuration. One design system across every
+  surface — see [02-design-system.md](02-design-system.md) and
+  [03-unit-identity.md](03-unit-identity.md). (This replaced the fleet
+  prototype's IBM Plex Mono / `#0c0d0f` / `#4cd07d` look before any UI was
+  built.)
+- The agent configurator is the single creation and configuration flow;
+  the dashboard, memory bank and settings are assembled from the same
+  primitives.
 
 ## Non-goals (v1)
 

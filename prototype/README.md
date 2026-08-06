@@ -21,12 +21,24 @@ The file is a "dc-runtime" single-file bundle:
 
 ## Extracted sources
 
-Run `python3 extract.py` (idempotent) to regenerate:
+Regenerate with the shared extractor (idempotent):
+
+```sh
+python3 tools/extract_bundle.py "prototype/Fleet Control.html" prototype/extracted
+```
 
 | File | What it is |
 |------|------------|
-| `extracted/template.html` | Full decoded UI markup — **design source of truth** (layout, colors, typography, every screen and state) |
+| `extracted/template.html` | Full decoded UI markup — layout and information architecture for every screen and state |
 | `extracted/app.dc.js` | Application logic — **behavior source of truth** (catalogs, state machine, tick simulation, spawn/memory/handoff flows) |
+
+> **Appearance is superseded.** The prototype's IBM Plex Mono / `#0c0d0f` /
+> `#4cd07d` palette was replaced by the agent configurator
+> ([`../design/`](../design/README.md)) before any UI was built. This
+> prototype remains authoritative for *fleet behavior* — what a card shows,
+> how filters compose, how the state machine moves — and for nothing about
+> how it looks. See the source-of-truth precedence in
+> [`../CLAUDE.md`](../CLAUDE.md).
 
 The domain model in [`../specs/01-domain-model.md`](../specs/01-domain-model.md)
 was derived from these files; when a spec is ambiguous, the extracted sources win

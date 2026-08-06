@@ -26,7 +26,9 @@ Types live in `packages/shared` as TypeScript + zod schemas (WU-02).
 | `error` | `string \| null` | set when unhealthy |
 | `claudeMd` | `string` | agent instructions (markdown) |
 | `tools` | `Record<ToolKey, boolean>` | permission map |
-| `memory` | `Memory` | see below |
+| `temperature` | `number` | 0–1, default 0.5 (WU-17) |
+| `memoryType` | `MemoryTypeKey` | memory *substrate* — see below (WU-17) |
+| `memory` | `Memory` | memory *contents* — see below |
 | `metrics` | `AgentMetrics` | see below |
 | `createdAt` / `updatedAt` | timestamps | product addition (prototype had none) |
 
@@ -48,14 +50,23 @@ Transitions (operator actions in **bold**, system transitions plain):
 | any | unhealthy(`terminated by operator`) | **kill** (forced) |
 | idle | scheduled | agent has a schedule and is re-armed |
 
-Status colors (prototype): active `#4cd07d`, scheduled `#58b6e6`,
-idle `#707782`, unhealthy `#f25a4e`, paused `#e6b53d`.
+Status colors: active `#2fd8a4`, scheduled `#4c8df6`, idle `#6f6f6b`,
+unhealthy `#ff3b30`, paused `#9b7cf6` — see
+[02-design-system.md §3](02-design-system.md) for provenance. (These replace
+the fleet prototype's green-accent palette.)
 
 ## Memory
 
 ```ts
 { content: string; version: number; sizeKb: number; updatedAt: timestamp }
 ```
+
+`Memory` is the **contents**. `Agent.memoryType` is the orthogonal
+**substrate** (`stateless | session | vector | episodic | graph`) — how an
+agent recalls, not what it currently holds. A `vector` agent still has
+versioned memory content. Substrate catalog (codes, gem shapes, colors) lives
+in [03-unit-identity.md §5](03-unit-identity.md); it drives the sprite core
+gem. Added in WU-17.
 
 - Written by runners as **checkpoints** during active runs (version++).
 - Operations: export (download), import (replace content, version++),
@@ -77,9 +88,12 @@ Server computes `nextRunSec`; scheduled→active firing is the scheduler's job
 ## Catalogs
 
 **Providers** (`ProviderKey`) and display colors:
-`anthropic #d97757` (claude-opus-4.6, claude-sonnet-4.6, claude-haiku-4.6) ·
-`openai #74aa9c` · `google #8ab4f8` · `openrouter #b08cf0` ·
-`minimax #e6b53d` · `selfhosted #9aa0a8`. Model lists ship as data in
+`anthropic #f5b301` (claude-opus-4.6, claude-sonnet-4.6, claude-haiku-4.6) ·
+`openai #2fd8a4` · `google #4c8df6` · `openrouter #9b7cf6` ·
+`minimax #ff6a1a` · `selfhosted #c9c9c4`. Each provider's color is the accent
+of its four-tone sprite **livery** — the full palettes are in
+[03-unit-identity.md §3](03-unit-identity.md), and a provider has exactly one
+identity across sprite, card and dot. Model lists ship as data in
 `packages/shared`; only `anthropic` is executable in v1 (model ids will be
 updated to current Claude models in WU-09). Executability is catalog data
 (`EXECUTABLE_PROVIDERS` / `EXECUTABLE_SCAFFOLDS`), not code: WU-12 extends it
@@ -91,7 +105,12 @@ connection settings (e.g. the Ollama base URL) are server config.
 
 **Scaffolds** (`ScaffoldKey`): `claude-code` (Claude Code — agentic coding
 scaffold, the only executable one in v1) · `custom-loop` · `cursor-agent` ·
-`assistants-api`.
+`assistants-api`. Each maps to a sprite **chassis** and a display code
+(`H-01`…`H-04`); see [03-unit-identity.md §4](03-unit-identity.md).
+
+**Memory substrates** (`MemoryTypeKey`, 5): `stateless` · `session` ·
+`vector` · `episodic` · `graph`. Catalog data (code, label, description, gem
+shape, gem color) in [03-unit-identity.md §5](03-unit-identity.md).
 
 **Sandboxes** (`SandboxKey`): `local-shell` (host process — v1 default) ·
 `container` (Docker) · `microvm` (backlog).
@@ -127,11 +146,23 @@ FleetEvent { t, agentId, agentName, kind: 'status' | 'action' | 'schedule'
 - Fleet feed: latest 60 events, newest first.
 - Both stream over the WS event channel (WU-03) as they occur.
 
-## Spawn draft (NEW AGENT modal)
+## Spawn draft (agent configurator)
 
-Fields and defaults exactly as prototype `defaultDraft()`: name (falls back to
+Fields and defaults as prototype `defaultDraft()`: name (falls back to
 `<profile>-agent`), profile, trigger (`ondemand`), task, count 1–8, region,
 provider/model, scaffold (`claude-code`), sandbox, memorySource
 (`fresh` | `clone:<agentId>` | `import`), schedule (interval `*/15m` default or
 cron), claudeMd + tools from the profile preset. Spawning `count` agents
-suffixes `-01…-0n`.
+suffixes `-01…-0n`. WU-17 adds `temperature` (default 0.5) and `memoryType`
+(default `stateless`).
+
+The draft is authored in the full-page **agent configurator**
+([wu-15](wu-15-configurator.md)), which supersedes the prototype's NEW AGENT
+modal. `/agents/new` holds the draft client-side until `DEPLOY ▸`, so a
+being-configured agent needs no `draft` status in this model.
+
+## Identity
+
+Beyond `id`, an agent has a derived **serial** and **checksum** encoding its
+configuration (`001-H01-ANT-M02.T050.00A`) and a procedurally generated
+sprite. Neither is stored. See [03-unit-identity.md](03-unit-identity.md).
