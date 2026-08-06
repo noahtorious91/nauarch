@@ -18,19 +18,24 @@ import type { Bus } from '../bus.js';
 import { ApiError, agentNotFound } from '../http/errors.js';
 import type { AgentPatch, Repos } from '../repos/index.js';
 import { nowIso } from '../repos/util.js';
+import type { RunnerRegistry } from '../runners/registry.js';
 import { computeSummary } from './summary.js';
 
 export interface Ctx {
   repos: Repos;
   bus: Bus;
+  /** Present once the orchestrator is wired (WU-04); absent in unit tests. */
+  runners?: RunnerRegistry;
 }
 
-function log(ctx: Ctx, agentId: string, lvl: LogLevel, msg: string): void {
+/** Append a log line and push it to log subscribers. */
+export function log(ctx: Ctx, agentId: string, lvl: LogLevel, msg: string): void {
   const entry = ctx.repos.logs.append({ agentId, t: nowIso(), lvl, msg });
   ctx.bus.emit('log', entry);
 }
 
-function feed(
+/** Record a fleet-feed event and broadcast it. */
+export function feed(
   ctx: Ctx,
   agent: { id: string; name: string },
   kind: FleetEventKind,
@@ -132,6 +137,7 @@ export function spawnAgents(ctx: Ctx, draft: SpawnDraft): Agent[] {
     );
     feed(ctx, agent, 'action', `spawned · ${draft.provider} · ${draft.model}`, 'ok');
     publishAgent(ctx, agent);
+    ctx.bus.emit('spawned', agent);
     created.push(agent);
   }
   publishSummary(ctx);
@@ -203,6 +209,19 @@ export function applyAction(ctx: Ctx, id: string, action: AgentAction): Agent {
       status: agent.status,
       action,
     });
+  }
+
+  // A wake/restart must be able to acquire a runner before we commit the
+  // status change — otherwise the agent would sit `active` with nothing behind
+  // it (spec wu-04: unknown/unexecutable scaffolds → 409).
+  if (action === 'wake' || action === 'restart') {
+    const resolution = ctx.runners?.resolve(agent);
+    if (resolution && !resolution.ok) {
+      throw new ApiError(resolution.code, 409, resolution.message, {
+        scaffold: agent.harness.scaffold,
+        provider: agent.provider,
+      });
+    }
   }
 
   const effect = ACTION_EFFECTS[action];
