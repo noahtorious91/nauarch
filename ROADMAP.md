@@ -14,7 +14,7 @@ unit was written; the table is sequenced top to bottom. Read down, not up.
 | 03 | [wu-03-api](specs/wu-03-api.md) | REST API (agents, actions, memory, handoff) + WS event stream | 02 | ready | done |
 | 04 | [wu-04-runner-sim](specs/wu-04-runner-sim.md) | `AgentRunner` interface, orchestrator, simulated driver | 03 | ready | done |
 | 17 | [wu-17-domain-extension](specs/wu-17-domain-extension.md) | `memoryType` + `temperature`: catalogs, migration, API, seed | 04 | ready | done |
-| 14 | [wu-14-design-system](specs/wu-14-design-system.md) | `@nauarch/ui`: tokens, fonts, primitives, sprites, app shell, `/design`, hex lint | 04 | ready | in-progress |
+| 14 | [wu-14-design-system](specs/wu-14-design-system.md) | `@nauarch/ui`: tokens, fonts, primitives, sprites, app shell, `/design`, hex lint | 04 | ready | done |
 | 15 | [wu-15-configurator](specs/wu-15-configurator.md) | Agent configurator flow: `/agents/new` + `/agents/:id/config` | 14, 17 | ready | todo |
 | 05 | [wu-05-fleet-ui](specs/wu-05-fleet-ui.md) | Fleet dashboard: rail, grid, detail rail, feed, bulk actions | 14 | needs-refinement | todo |
 | 16 | [wu-16-settings](specs/wu-16-settings.md) | Settings: runtime, credentials, connections, display, about | 14 | needs-refinement | todo |
