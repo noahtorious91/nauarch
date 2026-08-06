@@ -1,0 +1,11 @@
+{
+  "name": "pr-reviewer",
+  "profile": "coding",
+  "trigger": "ondemand",
+  "task": "Review open PRs and leave actionable comments",
+  "count": 2,
+  "provider": "anthropic",
+  "model": "claude-sonnet-4.6",
+  "scaffold": "claude-code",
+  "sandbox": "local-shell"
+}

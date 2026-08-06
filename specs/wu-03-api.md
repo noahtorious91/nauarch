@@ -70,4 +70,27 @@ npx wscat -c ws://localhost:4177/ws   # observe frames while issuing actions
 
 ## Decisions
 
-_(record deviations here during implementation)_
+- Spawn naming matches the prototype, not the ambiguous spec wording: `count`
+  = 1 keeps the bare name; only `count` > 1 gets `-01…-0n` suffixes. Blank
+  name falls back to `<profile>-agent`.
+- Route handlers stay thin: all mutation behavior (spawn, actions, memory
+  ops, handoff) lives in `services/agents.ts`, which writes repos, appends
+  prototype-style log/feed lines, and publishes bus frames. WU-04's
+  orchestrator subscribes to the same bus (`action` channel) without route
+  changes — this is the ActionBus the spec asked to design for.
+- The pure state machine (`actionTransition`) plus schedule helpers
+  (`scheduleSummary`, `cronEstimateSec`, `estimateNextRunSec` — deterministic
+  prototype ports, real evaluation still WU-07) and the WS frame schemas live
+  in `packages/shared` so web/UI WUs consume the same types.
+- `restart` intentionally works from ANY status (matches the domain-model
+  table "unhealthy / any → active"), so only `wake`/`stop` (and `pause` on
+  paused) can 409.
+- Summary `last24h` counts come from `fleet_events` within 24h; `tokensK` is
+  the cumulative sum over agent metrics (real rollups are WU-10; noted in
+  `protocol.ts`).
+- `DELETE /agents/:id` emits its feed event directly (agent row is gone, so
+  no log line); events table having no FK (WU-02 decision) is what lets the
+  feed retain removed agents.
+- `PUT /memory` (import) logs `⇧ memory imported`, clear logs `⊘ memory
+  cleared`, handoff logs `⇄ …` on both sides — copied from the prototype's
+  applyImportMemory/clearMemory/doHandoff verbatim.
