@@ -9,7 +9,7 @@ One unit of work (WU) ≈ one focused session. Statuses: `todo` · `in-progress`
 | 01 | [wu-01-scaffold](specs/wu-01-scaffold.md) | Monorepo scaffold: pnpm workspaces, web + server + shared, tooling, `pnpm dev` | — | ready | done |
 | 02 | [wu-02-persistence](specs/wu-02-persistence.md) | Domain types + zod in `shared`, Drizzle/SQLite schema, repositories, seed | 01 | ready | done |
 | 03 | [wu-03-api](specs/wu-03-api.md) | REST API (agents, actions, memory, handoff) + WS event stream | 02 | ready | done |
-| 04 | [wu-04-runner-sim](specs/wu-04-runner-sim.md) | `AgentRunner` interface, orchestrator, simulated driver | 03 | ready | todo |
+| 04 | [wu-04-runner-sim](specs/wu-04-runner-sim.md) | `AgentRunner` interface, orchestrator, simulated driver | 03 | ready | done |
 | 05 | [wu-05-fleet-ui](specs/wu-05-fleet-ui.md) | FLEETCTL dashboard: header, rail, fleet grid, detail panel, feed, actions | 04 | needs-refinement | todo |
 | 06 | [wu-06-spawn](specs/wu-06-spawn.md) | NEW AGENT modal: presets, tools, CLAUDE.md editor, schedule, count | 05 | needs-refinement | todo |
 | 07 | [wu-07-scheduler](specs/wu-07-scheduler.md) | Server-side interval + cron scheduling, persistence-safe firing | 04 | needs-refinement | todo |

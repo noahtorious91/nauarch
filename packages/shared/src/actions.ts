@@ -11,6 +11,9 @@ export type AgentAction = z.infer<typeof AgentActionSchema>;
 /** Error string set by `kill` (see the state machine table). */
 export const KILLED_BY_OPERATOR = 'terminated by operator';
 
+/** Error string set by boot recovery on agents left `active` by a crash (WU-04). */
+export const SERVER_RESTARTED_MID_RUN = 'server restarted mid-run';
+
 /**
  * Next status for an operator action, or null if the transition is invalid:
  * - wake:    idle | scheduled | paused → active

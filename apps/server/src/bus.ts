@@ -15,6 +15,8 @@ export interface BusEvents {
   event: FleetEvent;
   summary: FleetSummary;
   action: { action: AgentAction; agent: Agent };
+  /** Newly spawned agent; the orchestrator starts a run for continuous ones. */
+  spawned: Agent;
 }
 
 export function createBus() {
