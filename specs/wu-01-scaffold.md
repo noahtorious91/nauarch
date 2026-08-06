@@ -29,6 +29,12 @@ renders.
    "agent control plane" subtitle and a live clock, empty main area with
    "fleet offline" placeholder. Grid: `236px 1fr 384px` columns, `54px` header
    row (see `prototype/extracted/template.html` root div).
+
+   > **Superseded — do not copy from this item.** This shell and its palette
+   > were replaced wholesale by [WU-14](wu-14-design-system.md) when the agent
+   > configurator became the product's visual language. Kept as the record of
+   > what WU-01 shipped; [02-design-system.md](02-design-system.md) is what
+   > any new UI reads.
 6. `.env.example` documenting `NAUARCH_PORT`, `NAUARCH_DB_PATH` (used from
    WU-02 on).
 
