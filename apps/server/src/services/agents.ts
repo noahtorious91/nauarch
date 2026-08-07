@@ -10,6 +10,7 @@ import {
   scheduleSummary,
   type Agent,
   type AgentAction,
+  type AgentConfigPatch,
   type FleetEventKind,
   type LogLevel,
   type SpawnDraft,
@@ -144,6 +145,40 @@ export function spawnAgents(ctx: Ctx, draft: SpawnDraft): Agent[] {
   }
   publishSummary(ctx);
   return created;
+}
+
+// ---------------------------------------------------------------------------
+// Configuration edits (WU-15)
+
+/**
+ * Apply a configurator patch. Field updates are literal; the one derived
+ * consequence is arming: `trigger`/`schedule` decide whether an agent that is
+ * not mid-run sits `idle` or `scheduled`, and what its countdown reads. Actual
+ * firing belongs to the scheduler (WU-07) — this only keeps the stored state
+ * honest, exactly as `spawnAgents` does at creation.
+ */
+export function updateConfig(ctx: Ctx, id: string, patch: AgentConfigPatch): Agent {
+  const agent = ctx.repos.agents.get(id);
+  if (!agent) throw agentNotFound(id);
+
+  const effective: AgentPatch = { ...patch };
+  if (patch.trigger !== undefined || patch.schedule !== undefined) {
+    const trigger = patch.trigger ?? agent.trigger;
+    const schedule = trigger === 'scheduled' ? (patch.schedule ?? agent.schedule) : null;
+    effective.schedule = schedule;
+    // Only an agent that is neither running nor held by the operator re-arms;
+    // paused/unhealthy stay where the operator (or a failure) left them.
+    if (agent.status === 'idle' || agent.status === 'scheduled') {
+      effective.status = schedule ? 'scheduled' : 'idle';
+      effective.nextRunSec = schedule ? estimateNextRunSec(schedule) : null;
+      effective.idleForSec = schedule ? null : (agent.idleForSec ?? 0);
+    }
+  }
+
+  const updated = ctx.repos.agents.update(id, effective)!;
+  publishAgent(ctx, updated);
+  if (effective.status && effective.status !== agent.status) publishSummary(ctx);
+  return updated;
 }
 
 // ---------------------------------------------------------------------------

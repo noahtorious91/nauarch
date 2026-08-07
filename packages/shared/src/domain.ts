@@ -130,6 +130,31 @@ export const AgentSchema = z.object({
 });
 export type Agent = z.infer<typeof AgentSchema>;
 
+/**
+ * Everything the agent configurator may change on an existing agent (WU-15) —
+ * the whole of its configuration, and nothing the runtime owns (`status`,
+ * `progress`, `elapsedSec`, `error`, `metrics`, `memory` contents).
+ *
+ * A patch applies to the *next* run: a run already in flight keeps the
+ * configuration it was started with.
+ */
+export const AgentConfigPatchSchema = AgentSchema.pick({
+  name: true,
+  task: true,
+  profile: true,
+  provider: true,
+  model: true,
+  region: true,
+  harness: true,
+  trigger: true,
+  schedule: true,
+  claudeMd: true,
+  tools: true,
+  temperature: true,
+  memoryType: true,
+}).partial();
+export type AgentConfigPatch = z.infer<typeof AgentConfigPatchSchema>;
+
 // ---------------------------------------------------------------------------
 // Events & logs
 

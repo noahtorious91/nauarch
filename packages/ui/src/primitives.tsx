@@ -242,6 +242,62 @@ export function ToolChip({ label, active, onToggle }: ToolChipProps) {
   );
 }
 
+export interface ChoiceChipProps {
+  label: string;
+  selected: boolean;
+  onSelect?: () => void;
+  /** Selection border/text color; defaults to amber. */
+  accent?: string;
+  title?: string;
+}
+
+/**
+ * One-of-N chip. Same box as `ToolChip` without the ■/□ — a tool grant is a
+ * toggle and says so, a choice is exclusive and does not.
+ */
+export function ChoiceChip({ label, selected, onSelect, accent = tokens.amber, title }: ChoiceChipProps) {
+  return (
+    <button
+      type="button"
+      title={title}
+      role="radio"
+      aria-checked={selected}
+      onClick={onSelect}
+      style={{
+        ...mono(11, selected ? 700 : 400, 0.06),
+        padding: '7px 12px',
+        cursor: onSelect ? 'pointer' : 'default',
+        background: selected ? wash.amber : 'transparent',
+        color: selected ? accent : tokens.muted,
+        border: `1px solid ${selected ? accent : tokens.line}`,
+        whiteSpace: 'nowrap',
+      }}
+    >
+      {label.toUpperCase()}
+    </button>
+  );
+}
+
+/** Labelled row of chips — the configurator's stand-in for a `<select>`. */
+export function ChoiceRow({
+  label,
+  children,
+  style,
+}: {
+  label?: ReactNode;
+  children: ReactNode;
+  style?: CSSProperties;
+}) {
+  return (
+    <div style={style}>
+      {label ? <FieldLabel>{label}</FieldLabel> : null}
+      <div role="radiogroup" style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+        {children}
+      </div>
+    </div>
+  );
+}
+
 // ---------------------------------------------------------------------------
 
 export interface SpecRowProps {
