@@ -195,3 +195,10 @@ bulk configuration.
     where the text may be hand-written. Switching profile now keeps custom
     instructions and grants, and still behaves like the prototype for an
     untouched draft.
+
+11. **The 1440×900 side-by-side against `template.html` was not run.** Every
+    acceptance criterion above is covered by tests plus an end-to-end
+    create/reconfigure against a live server, but the visual comparison in
+    Verification is still outstanding — the browser could not be driven in the
+    implementing session. Worth doing before WU-05 reuses these primitives at
+    scale; anything it finds is a follow-up commit, not a re-spec.
