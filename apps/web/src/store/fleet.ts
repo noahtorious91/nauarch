@@ -12,6 +12,7 @@ import {
   type LogEntry,
   type ServerFrame,
 } from '@nauarch/shared';
+import { createApiClient, type ApiClient } from '../lib/api.js';
 
 export type ConnectionState = 'connecting' | 'live' | 'offline';
 
@@ -93,6 +94,8 @@ export function hydrateAgents(state: FleetState, agents: readonly Agent[]): Flee
 type Listener = () => void;
 
 export interface FleetStore {
+  /** Writes. Built from the same apiBase/fetchImpl, so tests inject once. */
+  readonly api: ApiClient;
   getSnapshot(): FleetState;
   subscribe(listener: Listener): () => void;
   /** REST hydration; safe to call repeatedly (reconnect re-hydrates). */
@@ -100,6 +103,13 @@ export interface FleetStore {
   /** Opens the WS and keeps it open, reconnecting with backoff. */
   connect(): () => void;
   subscribeLogs(agentId: string): () => void;
+  /**
+   * Adopt an agent returned by a write. The WS frame says the same thing a
+   * moment later, but a mutation must not depend on the socket being up — a
+   * surface that diffs local edits against the store would otherwise keep
+   * re-sending a patch the server has already applied.
+   */
+  applyAgent(agent: Agent): void;
   /** Test seam. */
   setState(next: FleetState): void;
 }
@@ -226,6 +236,7 @@ export function createFleetStore(options: StoreOptions = {}): FleetStore {
   }
 
   return {
+    api: createApiClient({ apiBase, fetchImpl: doFetch }),
     getSnapshot: () => state,
     subscribe(listener) {
       listeners.add(listener);
@@ -234,6 +245,7 @@ export function createFleetStore(options: StoreOptions = {}): FleetStore {
     hydrate,
     connect,
     subscribeLogs,
+    applyAgent: (agent) => set(applyFrame(state, { kind: 'agent-updated', agent })),
     setState: set,
   };
 }

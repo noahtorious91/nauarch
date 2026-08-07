@@ -18,6 +18,12 @@ export interface PortraitCardProps {
   /** Selection border; defaults to amber. Provider/memory cards pass their own. */
   accent?: string;
   onSelect?: () => void;
+  /**
+   * Refusal attached to this choice — e.g. the 409 for a scaffold that cannot
+   * execute. Rendered on the card rather than as a toast, because the card is
+   * what has to change for the error to clear (spec wu-15).
+   */
+  error?: string;
 }
 
 /** Harness and provider cards: art over name over description, centered. */
@@ -30,10 +36,11 @@ export function PortraitCard({
   selected,
   accent = tokens.amber,
   onSelect,
+  error,
 }: PortraitCardProps) {
   return (
     <Panel
-      border={selected ? accent : tokens.line}
+      border={error ? STATUS_COLORS.unhealthy : selected ? accent : tokens.line}
       onClick={onSelect}
       padding="16px 12px 13px"
       style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8 }}
@@ -53,6 +60,19 @@ export function PortraitCard({
       {description ? (
         <div style={{ ...t.mono(10, 400, 0), color: tokens.muted, lineHeight: 1.45, textAlign: 'center' }}>
           {description}
+        </div>
+      ) : null}
+      {error ? (
+        <div
+          role="alert"
+          style={{
+            ...t.mono(9.5, 400, 0.06),
+            color: STATUS_COLORS.unhealthy,
+            lineHeight: 1.45,
+            textAlign: 'center',
+          }}
+        >
+          {error}
         </div>
       ) : null}
     </Panel>

@@ -2,8 +2,8 @@ import type { FastifyInstance } from 'fastify';
 import { z } from 'zod';
 import {
   AgentActionSchema,
+  AgentConfigPatchSchema,
   AgentIdSchema,
-  AgentSchema,
   AgentStatusSchema,
   ProfileSchema,
   PROVIDERS,
@@ -28,7 +28,7 @@ import {
   handoffMemory,
   importMemory,
   spawnAgents,
-  publishAgent,
+  updateConfig,
 } from '../services/agents.js';
 import { computeSummary } from '../services/summary.js';
 
@@ -37,16 +37,6 @@ const ListQuerySchema = z.object({
   profile: ProfileSchema.optional(),
   q: z.string().optional(),
 });
-
-const PatchBodySchema = AgentSchema.pick({
-  name: true,
-  claudeMd: true,
-  tools: true,
-  schedule: true,
-  model: true,
-  temperature: true,
-  memoryType: true,
-}).partial();
 
 const ActionBodySchema = z.object({ action: AgentActionSchema });
 const BulkActionSchema = z.object({
@@ -94,11 +84,8 @@ export function registerRoutes(app: FastifyInstance, ctx: Ctx): void {
 
   app.patch('/api/agents/:id', (req) => {
     const { id } = req.params as { id: string };
-    mustGet(id);
-    const patch = parse(PatchBodySchema, req.body);
-    const agent = repos.agents.update(id, patch)!;
-    publishAgent(ctx, agent);
-    return { agent };
+    const patch = parse(AgentConfigPatchSchema, req.body);
+    return { agent: updateConfig(ctx, id, patch) };
   });
 
   app.delete('/api/agents/:id', async (req, reply) => {

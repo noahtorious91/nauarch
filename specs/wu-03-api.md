@@ -16,7 +16,7 @@ drivable end-to-end with curl + a WS client.
 | `GET /agents` | list, filters: `status`, `profile`, `q` (name/task substring) |
 | `POST /agents` | body: `SpawnDraft`; creates `count` agents (1–8, suffixed `-01…`), returns them; emits `FleetEvent` per agent |
 | `GET /agents/:id` | full agent incl. memory + metrics |
-| `PATCH /agents/:id` | update mutable config: name, claudeMd, tools, schedule, model |
+| `PATCH /agents/:id` | update mutable config: the whole `AgentConfigPatch` (name, task, profile, provider, model, region, harness, trigger, schedule, claudeMd, tools, temperature, memoryType) — widened from name/claudeMd/tools/schedule/model in WU-15, which needs every configurator field to round-trip. Patching `trigger`/`schedule` re-arms an idle/scheduled agent; see wu-15 Decisions |
 | `DELETE /agents/:id` | remove (must be non-active or `?force=1`) |
 | `POST /agents/:id/actions` | body `{ action: 'wake'\|'pause'\|'restart'\|'stop'\|'kill' }`; applies the state machine of `01-domain-model.md`; invalid transitions → 409 |
 | `POST /agents/actions` | bulk: `{ ids: string[], action }`; per-id results |

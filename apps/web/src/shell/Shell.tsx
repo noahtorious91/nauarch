@@ -12,7 +12,8 @@ import {
   tokens,
   type as t,
 } from '@nauarch/ui';
-import { useAgents, useFleet } from '../store/context.js';
+import { useAgents, useFleet, useStore } from '../store/context.js';
+import { ApiError } from '../lib/api.js';
 import { useClock } from '../lib/useClock.js';
 import { useSettings } from '../lib/settings.js';
 
@@ -49,10 +50,30 @@ function ConnectionBadge() {
 
 function Roster() {
   const agents = useAgents();
+  const store = useStore();
   const navigate = useNavigate();
   const { id: selectedId } = useParams();
   const { compactSidebar } = useSettings();
   const deployed = agents.filter((a) => a.status === 'active').length;
+
+  /**
+   * Removal is confirmed by the endpoint, not by the UI guessing: the first
+   * DELETE is honest, and only its 409 asks the operator whether an active
+   * unit should be forced (spec wu-15, wu-03 `AGENT_ACTIVE`).
+   */
+  async function remove(agent: Agent): Promise<void> {
+    try {
+      await store.api.deleteAgent(agent.id);
+    } catch (err) {
+      if (!(err instanceof ApiError) || err.code !== 'AGENT_ACTIVE') throw err;
+      if (!window.confirm(`${agent.name} is running. Terminate and remove it?`)) return;
+      await store.api.deleteAgent(agent.id, true);
+    }
+    // Deletion has no WS frame of its own; re-hydrate so the roster and the
+    // fleet agree immediately.
+    await store.hydrate();
+    if (agent.id === selectedId) navigate('/');
+  }
 
   return (
     <aside
@@ -113,6 +134,7 @@ function Roster() {
             selected={agent.id === selectedId}
             compact={compactSidebar}
             onSelect={() => navigate(`/agents/${agent.id}/config`)}
+            onDelete={() => void remove(agent)}
             art={<RosterSprite agent={agent} />}
           />
         ))}

@@ -142,10 +142,20 @@ optional right-side hint in `--muted` (9.5px, `.1em`).
 **Selection card** — three variants: portrait (harness/provider: sprite over
 name over description, centered, corner code badge), row (memory: gem +
 name + description), and roster row (sprite thumb + name + serial + status).
+A portrait card also carries an optional inline `error`: the border turns
+`unhealthy` and the reason prints under the description, so a refusal lands on
+the control that caused it instead of in a toast (WU-15).
 
 **Tool chip** — `■ NAME` when granted / `□ NAME` when not; active is
 `rgba(245,179,1,0.12)` on an amber 1px border, inactive is transparent on
 `--line` with `--muted` text.
+
+**Choice chip** — the same box without the ■/□ marker, for one-of-N fields
+(profile, region, sandbox, trigger, model). A toggle shows its box because it
+is independently on or off; an exclusive choice must not, or a row of chips
+reads as a row of switches. Selected weight is 700, unselected 400. Added in
+WU-15; the design source has no `<select>` anywhere, and this is what it uses
+instead.
 
 **Spec row** — dotted `--line` underline, amber two-digit index, `--muted`
 key, right-aligned `--text` value.

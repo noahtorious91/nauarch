@@ -35,6 +35,13 @@ import {
  */
 export const CHASSIS_CARD_PROVIDER: ProviderKey = 'openai';
 
+/**
+ * The mirror of the above: chassis pinned when rendering a provider card, so
+ * six liveries differ only in paint and the comparison is about color alone.
+ * The configurator pins the same one.
+ */
+export const PROVIDER_CARD_SCAFFOLD: ScaffoldKey = 'claude-code';
+
 /** Seam width in px at the reference size, per the configurator. */
 const SEAM_PX = 2;
 /** Floor so seams stay visible on small thumbs. */

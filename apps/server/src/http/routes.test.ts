@@ -156,6 +156,74 @@ describe('GET/PATCH/DELETE /api/agents/:id', () => {
     expect(bad.statusCode).toBe(400);
   });
 
+  // The configurator edits every configuration field, so PATCH must carry all
+  // of them (spec wu-15 Decisions).
+  it('patches the whole configurator surface', async () => {
+    const res = await app.inject({
+      method: 'PATCH',
+      url: '/api/agents/AGT-1042',
+      payload: {
+        task: 'triage the backlog',
+        profile: 'research',
+        provider: 'openai',
+        model: 'gpt-5.1',
+        region: 'eu-west-1',
+        harness: { scaffold: 'cursor-agent', sandbox: 'container' },
+        tools: { web_search: true },
+      },
+    });
+    expect(res.statusCode).toBe(200);
+    expect(res.json().agent).toMatchObject({
+      task: 'triage the backlog',
+      profile: 'research',
+      provider: 'openai',
+      model: 'gpt-5.1',
+      region: 'eu-west-1',
+      harness: { scaffold: 'cursor-agent', sandbox: 'container' },
+      tools: { web_search: true },
+    });
+
+    const bad = await app.inject({
+      method: 'PATCH',
+      url: '/api/agents/AGT-1042',
+      payload: { harness: { scaffold: 'telepathy', sandbox: 'container' } },
+    });
+    expect(bad.statusCode).toBe(400);
+  });
+
+  it('arms and disarms an idle agent when the trigger changes', async () => {
+    const [agent] = (await post('/api/agents', { name: 'armable' })).json().agents as Agent[];
+    expect(agent!.status).toBe('idle');
+
+    const armed = await app.inject({
+      method: 'PATCH',
+      url: `/api/agents/${agent!.id}`,
+      payload: { trigger: 'scheduled', schedule: { mode: 'interval', every: 2, unit: 'hours' } },
+    });
+    expect(armed.json().agent).toMatchObject({ status: 'scheduled', nextRunSec: 7200 });
+
+    const disarmed = await app.inject({
+      method: 'PATCH',
+      url: `/api/agents/${agent!.id}`,
+      payload: { trigger: 'ondemand' },
+    });
+    expect(disarmed.json().agent).toMatchObject({
+      status: 'idle',
+      schedule: null,
+      nextRunSec: null,
+    });
+  });
+
+  it('leaves a running agent where it is when the trigger changes', async () => {
+    const res = await app.inject({
+      method: 'PATCH',
+      url: '/api/agents/AGT-1042',
+      payload: { trigger: 'scheduled', schedule: { mode: 'interval', every: 5, unit: 'minutes' } },
+    });
+    // AGT-1042 is active: the schedule is stored, but nothing re-arms mid-run.
+    expect(res.json().agent).toMatchObject({ status: 'active', trigger: 'scheduled' });
+  });
+
   it('refuses to delete an active agent without force', async () => {
     const res = await app.inject({ method: 'DELETE', url: '/api/agents/AGT-1042' });
     expect(res.statusCode).toBe(409);
